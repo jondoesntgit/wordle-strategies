@@ -1,0 +1,929 @@
+{
+ "answers": {
+  "abode": [
+   [
+    "VERB",
+    "abide"
+   ]
+  ],
+  "aging": [
+   [
+    "VERB",
+    "age"
+   ]
+  ],
+  "algae": [
+   [
+    "NOUN",
+    "alga"
+   ]
+  ],
+  "aping": [
+   [
+    "VERB",
+    "ape"
+   ]
+  ],
+  "arose": [
+   [
+    "VERB",
+    "arise"
+   ]
+  ],
+  "awoke": [
+   [
+    "VERB",
+    "awake"
+   ]
+  ],
+  "began": [
+   [
+    "VERB",
+    "begin"
+   ]
+  ],
+  "begun": [
+   [
+    "VERB",
+    "begin"
+   ]
+  ],
+  "being": [
+   [
+    "AUX",
+    "be"
+   ],
+   [
+    "VERB",
+    "be"
+   ]
+  ],
+  "blown": [
+   [
+    "VERB",
+    "blow"
+   ]
+  ],
+  "borne": [
+   [
+    "VERB",
+    "bear"
+   ]
+  ],
+  "bound": [
+   [
+    "VERB",
+    "bind"
+   ]
+  ],
+  "broke": [
+   [
+    "VERB",
+    "break"
+   ]
+  ],
+  "built": [
+   [
+    "VERB",
+    "build"
+   ]
+  ],
+  "burnt": [
+   [
+    "VERB",
+    "burn"
+   ]
+  ],
+  "bused": [
+   [
+    "VERB",
+    "bus"
+   ]
+  ],
+  "cacti": [
+   [
+    "NOUN",
+    "cactus"
+   ]
+  ],
+  "chili": [
+   [
+    "NOUN",
+    "chile"
+   ],
+   [
+    "NOUN",
+    "chilli"
+   ]
+  ],
+  "chose": [
+   [
+    "VERB",
+    "choose"
+   ]
+  ],
+  "cleft": [
+   [
+    "VERB",
+    "cleave"
+   ]
+  ],
+  "clove": [
+   [
+    "VERB",
+    "cleave"
+   ]
+  ],
+  "clued": [
+   [
+    "VERB",
+    "clue"
+   ]
+  ],
+  "clung": [
+   [
+    "VERB",
+    "cling"
+   ]
+  ],
+  "could": [
+   [
+    "AUX",
+    "can"
+   ],
+   [
+    "VERB",
+    "can"
+   ]
+  ],
+  "crept": [
+   [
+    "VERB",
+    "creep"
+   ]
+  ],
+  "cried": [
+   [
+    "VERB",
+    "cry"
+   ]
+  ],
+  "dealt": [
+   [
+    "VERB",
+    "deal"
+   ]
+  ],
+  "doing": [
+   [
+    "VERB",
+    "do"
+   ]
+  ],
+  "drank": [
+   [
+    "VERB",
+    "drink"
+   ]
+  ],
+  "drawn": [
+   [
+    "VERB",
+    "draw"
+   ]
+  ],
+  "dried": [
+   [
+    "VERB",
+    "dry"
+   ]
+  ],
+  "drier": [
+   [
+    "ADJ",
+    "dry"
+   ]
+  ],
+  "drove": [
+   [
+    "VERB",
+    "drive"
+   ]
+  ],
+  "drunk": [
+   [
+    "VERB",
+    "drink"
+   ]
+  ],
+  "dwelt": [
+   [
+    "VERB",
+    "dwell"
+   ]
+  ],
+  "dying": [
+   [
+    "VERB",
+    "die"
+   ]
+  ],
+  "eaten": [
+   [
+    "VERB",
+    "eat"
+   ]
+  ],
+  "eking": [
+   [
+    "VERB",
+    "eke"
+   ]
+  ],
+  "elder": [
+   [
+    "ADJ",
+    "old"
+   ]
+  ],
+  "eying": [
+   [
+    "VERB",
+    "eye"
+   ]
+  ],
+  "fewer": [
+   [
+    "ADJ",
+    "few"
+   ]
+  ],
+  "finer": [
+   [
+    "ADJ",
+    "fine"
+   ]
+  ],
+  "flown": [
+   [
+    "VERB",
+    "fly"
+   ]
+  ],
+  "flung": [
+   [
+    "VERB",
+    "fling"
+   ]
+  ],
+  "forgo": [
+   [
+    "VERB",
+    "forego"
+   ]
+  ],
+  "found": [
+   [
+    "VERB",
+    "find"
+   ]
+  ],
+  "freed": [
+   [
+    "VERB",
+    "free"
+   ]
+  ],
+  "fried": [
+   [
+    "VERB",
+    "fry"
+   ]
+  ],
+  "froze": [
+   [
+    "VERB",
+    "freeze"
+   ]
+  ],
+  "fungi": [
+   [
+    "NOUN",
+    "fungus"
+   ]
+  ],
+  "gamer": [
+   [
+    "ADJ",
+    "game"
+   ]
+  ],
+  "gayer": [
+   [
+    "ADJ",
+    "gay"
+   ]
+  ],
+  "geese": [
+   [
+    "NOUN",
+    "goose"
+   ]
+  ],
+  "given": [
+   [
+    "VERB",
+    "give"
+   ]
+  ],
+  "going": [
+   [
+    "VERB",
+    "go"
+   ]
+  ],
+  "grown": [
+   [
+    "VERB",
+    "grow"
+   ]
+  ],
+  "heard": [
+   [
+    "VERB",
+    "hear"
+   ]
+  ],
+  "icing": [
+   [
+    "VERB",
+    "ice"
+   ]
+  ],
+  "idler": [
+   [
+    "ADJ",
+    "idle"
+   ]
+  ],
+  "kneed": [
+   [
+    "VERB",
+    "knee"
+   ]
+  ],
+  "knelt": [
+   [
+    "VERB",
+    "kneel"
+   ]
+  ],
+  "known": [
+   [
+    "VERB",
+    "know"
+   ]
+  ],
+  "laden": [
+   [
+    "VERB",
+    "lade"
+   ]
+  ],
+  "lasso": [
+   [
+    "NOUN",
+    "lassoo"
+   ],
+   [
+    "VERB",
+    "lassoo"
+   ]
+  ],
+  "later": [
+   [
+    "ADJ",
+    "late"
+   ]
+  ],
+  "leant": [
+   [
+    "VERB",
+    "lean"
+   ]
+  ],
+  "leapt": [
+   [
+    "VERB",
+    "leap"
+   ]
+  ],
+  "least": [
+   [
+    "ADJ",
+    "less"
+   ],
+   [
+    "ADV",
+    "less"
+   ]
+  ],
+  "login": [
+   [
+    "VERB",
+    "log-in"
+   ]
+  ],
+  "lower": [
+   [
+    "ADJ",
+    "low"
+   ],
+   [
+    "ADV",
+    "low"
+   ]
+  ],
+  "lying": [
+   [
+    "VERB",
+    "lie"
+   ]
+  ],
+  "meant": [
+   [
+    "VERB",
+    "mean"
+   ]
+  ],
+  "media": [
+   [
+    "NOUN",
+    "medium"
+   ]
+  ],
+  "might": [
+   [
+    "AUX",
+    "may"
+   ],
+   [
+    "VERB",
+    "may"
+   ]
+  ],
+  "newer": [
+   [
+    "ADJ",
+    "new"
+   ]
+  ],
+  "nicer": [
+   [
+    "ADJ",
+    "nice"
+   ]
+  ],
+  "odder": [
+   [
+    "ADJ",
+    "odd"
+   ]
+  ],
+  "older": [
+   [
+    "ADJ",
+    "old"
+   ]
+  ],
+  "opera": [
+   [
+    "NOUN",
+    "opus"
+   ]
+  ],
+  "owing": [
+   [
+    "VERB",
+    "owe"
+   ]
+  ],
+  "paler": [
+   [
+    "ADJ",
+    "pale"
+   ]
+  ],
+  "pence": [
+   [
+    "NOUN",
+    "penny"
+   ]
+  ],
+  "plied": [
+   [
+    "VERB",
+    "ply"
+   ]
+  ],
+  "pried": [
+   [
+    "VERB",
+    "pry"
+   ]
+  ],
+  "purer": [
+   [
+    "ADJ",
+    "pure"
+   ]
+  ],
+  "radii": [
+   [
+    "NOUN",
+    "radius"
+   ]
+  ],
+  "rarer": [
+   [
+    "ADJ",
+    "rare"
+   ]
+  ],
+  "reset": [
+   [
+    "VERB",
+    "re-set"
+   ]
+  ],
+  "riper": [
+   [
+    "ADJ",
+    "ripe"
+   ]
+  ],
+  "risen": [
+   [
+    "VERB",
+    "rise"
+   ]
+  ],
+  "ruder": [
+   [
+    "ADJ",
+    "rude"
+   ]
+  ],
+  "safer": [
+   [
+    "ADJ",
+    "safe"
+   ]
+  ],
+  "saner": [
+   [
+    "ADJ",
+    "sane"
+   ]
+  ],
+  "scaly": [
+   [
+    "ADJ",
+    "scaley"
+   ]
+  ],
+  "shied": [
+   [
+    "VERB",
+    "shy"
+   ]
+  ],
+  "shone": [
+   [
+    "VERB",
+    "shine"
+   ]
+  ],
+  "shook": [
+   [
+    "VERB",
+    "shake"
+   ]
+  ],
+  "shorn": [
+   [
+    "VERB",
+    "shear"
+   ]
+  ],
+  "shown": [
+   [
+    "VERB",
+    "show"
+   ]
+  ],
+  "slain": [
+   [
+    "VERB",
+    "slay"
+   ]
+  ],
+  "slept": [
+   [
+    "VERB",
+    "sleep"
+   ]
+  ],
+  "slung": [
+   [
+    "VERB",
+    "sling"
+   ]
+  ],
+  "slunk": [
+   [
+    "VERB",
+    "slink"
+   ]
+  ],
+  "smelt": [
+   [
+    "VERB",
+    "smell"
+   ]
+  ],
+  "smote": [
+   [
+    "VERB",
+    "smite"
+   ]
+  ],
+  "spelt": [
+   [
+    "VERB",
+    "spell"
+   ]
+  ],
+  "spent": [
+   [
+    "VERB",
+    "spend"
+   ]
+  ],
+  "spied": [
+   [
+    "VERB",
+    "spy"
+   ]
+  ],
+  "spilt": [
+   [
+    "VERB",
+    "spill"
+   ]
+  ],
+  "spoke": [
+   [
+    "VERB",
+    "speak"
+   ]
+  ],
+  "staid": [
+   [
+    "VERB",
+    "stay"
+   ]
+  ],
+  "stank": [
+   [
+    "VERB",
+    "stink"
+   ]
+  ],
+  "stole": [
+   [
+    "VERB",
+    "steal"
+   ]
+  ],
+  "stood": [
+   [
+    "VERB",
+    "stand"
+   ]
+  ],
+  "stove": [
+   [
+    "VERB",
+    "stave"
+   ]
+  ],
+  "stuck": [
+   [
+    "VERB",
+    "stick"
+   ]
+  ],
+  "stung": [
+   [
+    "VERB",
+    "sting"
+   ]
+  ],
+  "stunk": [
+   [
+    "VERB",
+    "stink"
+   ]
+  ],
+  "suing": [
+   [
+    "VERB",
+    "sue"
+   ]
+  ],
+  "surer": [
+   [
+    "ADJ",
+    "sure"
+   ]
+  ],
+  "swept": [
+   [
+    "VERB",
+    "sweep"
+   ]
+  ],
+  "swore": [
+   [
+    "VERB",
+    "swear"
+   ]
+  ],
+  "sworn": [
+   [
+    "VERB",
+    "swear"
+   ]
+  ],
+  "swung": [
+   [
+    "VERB",
+    "swing"
+   ]
+  ],
+  "taken": [
+   [
+    "VERB",
+    "take"
+   ]
+  ],
+  "tamer": [
+   [
+    "ADJ",
+    "tame"
+   ]
+  ],
+  "teeth": [
+   [
+    "NOUN",
+    "tooth"
+   ]
+  ],
+  "threw": [
+   [
+    "VERB",
+    "throw"
+   ]
+  ],
+  "tried": [
+   [
+    "VERB",
+    "try"
+   ]
+  ],
+  "tying": [
+   [
+    "VERB",
+    "tie"
+   ]
+  ],
+  "undid": [
+   [
+    "VERB",
+    "undo"
+   ]
+  ],
+  "using": [
+   [
+    "VERB",
+    "use"
+   ]
+  ],
+  "vying": [
+   [
+    "VERB",
+    "vie"
+   ]
+  ],
+  "wider": [
+   [
+    "ADJ",
+    "wide"
+   ],
+   [
+    "ADV",
+    "wide"
+   ]
+  ],
+  "wiser": [
+   [
+    "ADJ",
+    "wise"
+   ]
+  ],
+  "woken": [
+   [
+    "VERB",
+    "wake"
+   ]
+  ],
+  "women": [
+   [
+    "NOUN",
+    "woman"
+   ]
+  ],
+  "worse": [
+   [
+    "ADJ",
+    "bad"
+   ],
+   [
+    "ADJ",
+    "ill"
+   ],
+   [
+    "ADJ",
+    "wrong"
+   ],
+   [
+    "ADV",
+    "bad"
+   ]
+  ],
+  "worst": [
+   [
+    "ADJ",
+    "bad"
+   ],
+   [
+    "ADJ",
+    "ill"
+   ],
+   [
+    "ADJ",
+    "wrong"
+   ],
+   [
+    "ADV",
+    "bad"
+   ]
+  ],
+  "would": [
+   [
+    "AUX",
+    "will"
+   ],
+   [
+    "VERB",
+    "will"
+   ]
+  ],
+  "wound": [
+   [
+    "VERB",
+    "wind"
+   ]
+  ],
+  "woven": [
+   [
+    "VERB",
+    "weave"
+   ]
+  ],
+  "wrote": [
+   [
+    "VERB",
+    "write"
+   ]
+  ],
+  "wrung": [
+   [
+    "VERB",
+    "wring"
+   ]
+  ]
+ },
+ "others_sample": {}
+}

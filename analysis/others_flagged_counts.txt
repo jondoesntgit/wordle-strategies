@@ -1,0 +1,6 @@
+irregular/other: 46
+S/ES: 1366
+ER: 18
+ED: 241
+ING: 5
+EST: 1
