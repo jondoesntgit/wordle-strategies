@@ -1,0 +1,18 @@
+strategy:      pool_random_z2
+answers:       2309  (guess list: 12953)
+opener:        CRANE
+avg guesses:   4.2702
+fails (>6):    88 (3.81%)
+worst case:    10
+runtime:       633.16ms
+distribution:
+  1:     1 ( 0.04%)
+  2:    74 ( 3.20%)
+  3:   515 (22.30%)
+  4:   874 (37.85%)
+  5:   545 (23.60%)
+  6:   212 ( 9.18%)
+  7:    49 ( 2.12%)
+  8:    25 ( 1.08%)
+  9:    10 ( 0.43%)
+  10:     4 ( 0.17%)

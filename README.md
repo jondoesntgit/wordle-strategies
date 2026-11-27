@@ -10,6 +10,7 @@ Plan, results summaries and write-ups: [BookStack wiki](https://wiki.jamwheeler.
 cargo run --release                 # run the default (entropy) strategy on every answer
 cargo run --release -- entropy      # name a strategy explicitly
 cargo run --release -- play crane   # show one game
+cargo run --release -- endgame      # does 'most common candidate' win? (needs data/zipf.txt)
 cargo test --release                # feedback-pattern tests
 ```
 
@@ -25,6 +26,11 @@ Results go to `results/<strategy>.csv` (every game) and `results/<strategy>_summ
 | name | idea | avg guesses | fails |
 |---|---|---|---|
 | `entropy` | Greedy: each turn, guess the word (from all allowed guesses) that maximizes Shannon entropy of the feedback over remaining answers; ties prefer possible answers; with ≤2 left, guess a candidate. | 3.4643 | 0 |
+
+Other strategies: `commonN` / `randomN` (entropy, then most common / random candidate once N or fewer remain),
+`poolcommonZ` / `poolrandomZ` (human-style, no answer list: guess a consistent word with Zipf >= Z, most common or random).
+`data/zipf.txt` comes from `python3 analysis/frequency.py` (needs `pip install wordfreq lemminflect scipy matplotlib`).
+Analyses: `analysis/RESULTS.md` (root forms, NYT-added answers), `analysis/RESULTS_FREQUENCY.md` (word frequency).
 
 ## Adding a strategy
 

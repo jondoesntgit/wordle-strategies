@@ -159,3 +159,34 @@ pub fn play(game: &Game, strat: &dyn Strategy, answer: usize) -> GameResult {
 pub fn simulate(game: &Game, strat: &dyn Strategy) -> Vec<GameResult> {
     (0..game.answers.len()).into_par_iter().map(|a| play(game, strat, a)).collect()
 }
+
+/// For each answer, replay `strat` and record the candidate set at the first turn
+/// (after at least one guess) where it has between `lo` and `hi` words.
+/// Returns (answer index, candidate set at that moment).
+pub fn endgame_sets(
+    game: &Game,
+    strat: &dyn Strategy,
+    lo: usize,
+    hi: usize,
+) -> Vec<(usize, Vec<u16>)> {
+    (0..game.answers.len())
+        .into_par_iter()
+        .filter_map(|answer| {
+            let mut candidates: Vec<u16> = (0..game.answers.len() as u16).collect();
+            let mut history = Vec::new();
+            for _ in 0..MAX_TURNS {
+                if !history.is_empty() && candidates.len() >= lo && candidates.len() <= hi {
+                    return Some((answer, candidates));
+                }
+                let g = strat.choose(game, &history, &candidates);
+                let p = game.pat(g, answer);
+                if p == SOLVED {
+                    return None;
+                }
+                candidates = game.filter(g, p, &candidates);
+                history.push((g, p));
+            }
+            None
+        })
+        .collect()
+}

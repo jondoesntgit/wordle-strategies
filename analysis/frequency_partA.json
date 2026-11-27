@@ -1,0 +1,102 @@
+{
+ "answers": {
+  "n": 2309,
+  "mean": 3.602,
+  "median": 3.52,
+  "q25": 2.96,
+  "q75": 4.18,
+  "unseen": 0
+ },
+ "others": {
+  "n": 10644,
+  "mean": 1.349,
+  "median": 1.39,
+  "q25": 0.0,
+  "q75": 2.21,
+  "unseen": 4043
+ },
+ "added": {
+  "n": 50,
+  "mean": 2.638,
+  "median": 2.54,
+  "q25": 2.2,
+  "q75": 3.052,
+  "unseen": 0
+ },
+ "raw_test": {
+  "p": 0.0,
+  "auc": 0.9219,
+  "rank_biserial": 0.8439
+ },
+ "precision_at_k": 0.6267,
+ "chance": 0.1783,
+ "answer_share_top 10%": 0.6772,
+ "answer_share_top 25%": 0.5735,
+ "others_root": {
+  "n": 9032,
+  "mean": 1.073,
+  "median": 1.17,
+  "q25": 0.0,
+  "q75": 1.9,
+  "unseen": 3990
+ },
+ "root_test": {
+  "p": 0.0,
+  "auc": 0.9645,
+  "rank_biserial": 0.929
+ },
+ "precision_at_k_root": 0.7913,
+ "chance_root": 0.2036,
+ "lemma_test_all": {
+  "p": 0.0,
+  "auc": 0.8838,
+  "rank_biserial": 0.7676
+ },
+ "lemma_test_root": {
+  "p": 0.0,
+  "auc": 0.9637,
+  "rank_biserial": 0.9274
+ },
+ "added_vs_orig": {
+  "p": 3.788273687408804e-14,
+  "auc": 0.1876,
+  "rank_biserial": -0.6247
+ },
+ "commonest_root_nonanswers": [
+  "gonna",
+  "james",
+  "india",
+  "wanna",
+  "jesus",
+  "gotta",
+  "japan",
+  "texas",
+  "peter",
+  "louis",
+  "paris",
+  "yours",
+  "henry",
+  "jones",
+  "kinda",
+  "spain",
+  "greek",
+  "roman",
+  "lewis",
+  "jimmy"
+ ],
+ "seen_root": {
+  "n": 5042,
+  "mean": 1.922,
+  "median": 1.8,
+  "q25": 1.4,
+  "q75": 2.3,
+  "unseen": 0
+ },
+ "seen_root_test": {
+  "p": 0.0,
+  "auc": 0.9364,
+  "rank_biserial": 0.8728
+ },
+ "precision_at_k_seen_root": 0.7913,
+ "chance_seen_root": 0.3141
+}

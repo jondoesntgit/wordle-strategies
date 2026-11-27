@@ -1,0 +1,15 @@
+strategy:      entropy_common6
+answers:       2309  (guess list: 12953)
+opener:        SOARE
+avg guesses:   3.5245
+fails (>6):    7 (0.30%)
+worst case:    8
+runtime:       5.34s
+distribution:
+  2:    57 ( 2.47%)
+  3:  1238 (53.62%)
+  4:   804 (34.82%)
+  5:   174 ( 7.54%)
+  6:    29 ( 1.26%)
+  7:     6 ( 0.26%)
+  8:     1 ( 0.04%)
