@@ -1,0 +1,63 @@
+A+N trace h20 vocab v3000          n=2309  avg 3.6786  fails   2 (0.09%)  worst  7  handoff  96.6% (after guess 1.7)  truth outside vocab 531
+    distribution: 1:1 2:59 3:913 4:1079 5:224 6:31 7:2
+  NYT-added answers                n=50    avg 4.2800  fails   3 (6.00%)  worst  7  handoff  94.0% (after guess 1.8)  truth outside vocab  36
+answer ASKEW
+  1. TRACE ⬛⬛🟨⬛🟨  fit now:   96  [opener]
+  2. LIONS ⬛⬛⬛⬛🟨  fit now:    6  [explore]
+  3. BASED ⬛🟨🟨🟩⬛  fit now:    0  [by-hand entropy]
+  4. ASKEW 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer CEASE
+  1. TRACE ⬛⬛🟩🟨🟩  fit now:    3  [opener]
+  2. CHASE 🟩⬛🟩🟩🟩  fit now:    1  [by-hand entropy]
+  3. CEASE 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer DOWDY
+  1. TRACE ⬛⬛⬛⬛⬛  fit now:  314  [opener]
+  2. LIONS ⬛⬛🟨⬛⬛  fit now:   11  [explore]
+  3. BUDGE ⬛⬛🟨⬛⬛  fit now:    1  [by-hand entropy]
+  4. HOWDY ⬛🟩🟩🟩🟩  fit now:    0  [by-hand entropy]
+  5. DOWDY 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer FRESH
+  1. TRACE ⬛🟩⬛⬛🟨  fit now:   25  [opener]
+  2. LIONS ⬛⬛⬛⬛🟨  fit now:    1  [explore]
+  3. FRESH 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer INLET
+  1. TRACE 🟨⬛⬛⬛🟨  fit now:   78  [opener]
+  2. LIONS 🟨🟨⬛🟨⬛  fit now:    2  [explore]
+  3. INTEL 🟩🟩🟨🟩🟨  fit now:    1  [by-hand entropy]
+  4. INLET 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer MOVER
+  1. TRACE ⬛🟨⬛⬛🟨  fit now:  152  [opener]
+  2. LIONS ⬛⬛🟨⬛⬛  fit now:   22  [explore]
+  3. BUMPY ⬛⬛🟨⬛⬛  fit now:    2  [explore]
+  4. MOVER 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer PURGE
+  1. TRACE ⬛🟨⬛⬛🟩  fit now:   43  [opener]
+  2. LIONS ⬛⬛⬛⬛⬛  fit now:   10  [explore]
+  3. REEVE 🟨⬛⬛⬛🟩  fit now:    2  [by-hand entropy]
+  4. BURKE ⬛🟩🟩⬛🟩  fit now:    1  [by-hand entropy]
+  5. PURGE 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer SHIRK
+  1. TRACE ⬛🟨⬛⬛⬛  fit now:   88  [opener]
+  2. LIONS ⬛🟨⬛⬛🟨  fit now:    1  [explore]
+  3. SMIRK 🟩⬛🟩🟩🟩  fit now:    0  [by-hand entropy]
+  4. SHIRK 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer SUAVE
+  1. TRACE ⬛⬛🟩⬛🟩  fit now:   31  [opener]
+  2. LIONS ⬛⬛⬛⬛🟨  fit now:    8  [explore]
+  3. DUMPS ⬛🟩⬛⬛🟨  fit now:    0  [by-hand entropy]
+  4. SUAVE 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+
+answer VEGAN
+  1. TRACE ⬛⬛🟨⬛🟨  fit now:   96  [opener]
+  2. LIONS ⬛⬛⬛🟨⬛  fit now:    7  [explore]
+  3. MOVED ⬛⬛🟨🟨⬛  fit now:    1  [by-hand entropy]
+  4. VEGAN 🟩🟩🟩🟩🟩  fit now:    1  [by-hand entropy]
+

@@ -6,6 +6,7 @@
 use std::fmt::Write as _;
 use std::fs;
 use std::time::Instant;
+use wordle::{human, strategies};
 use wordle::strategies::{Endgame, Entropy, EntropyEndgame, Freq, PoolGreedy};
 use wordle::*;
 
@@ -131,6 +132,7 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut positional = Vec::new();
     let mut seed = 0u64;
+    let mut extra: std::collections::HashMap<String, String> = Default::default();
     let (mut answers_path, mut guesses_path, mut out_dir) =
         ("data/answers.txt".to_string(), "data/allowed.txt".to_string(), "results".to_string());
     let mut it = args.into_iter();
@@ -139,6 +141,9 @@ fn main() {
             "--answers" => answers_path = it.next().expect("--answers PATH"),
             "--guesses" => guesses_path = it.next().expect("--guesses PATH"),
             "--out" => out_dir = it.next().expect("--out DIR"),
+            k if k.starts_with("--") && !["--answers","--guesses","--out","--seed"].contains(&k) => {
+                extra.insert(k[2..].to_string(), it.next().unwrap_or_default());
+            }
             "--seed" => seed = it.next().expect("--seed N").parse().expect("seed number"),
             _ => positional.push(a),
         }
@@ -152,6 +157,15 @@ fn main() {
         game.answers.len(),
         t0.elapsed()
     );
+
+    if positional.first().map(String::as_str) == Some("human") {
+        human_cli(&game, &extra);
+        return;
+    }
+    if positional.first().map(String::as_str) == Some("human-search") {
+        human_search(&game, &extra);
+        return;
+    }
 
     if positional.first().map(String::as_str) == Some("endgame") {
         endgame_report(&game);
@@ -213,4 +227,110 @@ fn main() {
     fs::write(format!("{out_dir}/{name}.csv"), csv).unwrap();
     fs::write(format!("{out_dir}/{name}_summary.txt"), summary).unwrap();
     eprintln!("wrote {out_dir}/{name}.csv and {out_dir}/{name}_summary.txt");
+}
+
+fn human_params(extra: &std::collections::HashMap<String, String>) -> human::Params {
+    let get = |k: &str, d: &str| extra.get(k).cloned().unwrap_or_else(|| d.to_string());
+    let opening = match get("opening", "A").as_str() {
+        "A" | "a" => human::Opening::A,
+        _ => human::Opening::B,
+    };
+    let first = extra.get("first").cloned().unwrap_or_else(|| {
+        if opening == human::Opening::A { "soare" } else { "thank" }.to_string()
+    });
+    human::Params {
+        opening,
+        reuse: if get("reuse", "N").eq_ignore_ascii_case("y") { human::Reuse::Y } else { human::Reuse::N },
+        vocab_size: get("vocab", "5000").parse().unwrap(),
+        handoff: get("handoff", "10").parse().unwrap(),
+        first,
+        end_pool: if get("endpool", "cands") == "vocab" { human::EndPool::Vocab } else { human::EndPool::Cands },
+        beta: get("beta", "1.0").parse().unwrap(),
+        prior: get("prior", "0").parse().unwrap(),
+    }
+}
+
+fn nyt_added(game: &Game) -> Vec<Word> {
+    std::fs::read_to_string("data/added.txt")
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| l.len() == 5 && game.guesses.iter().any(|g| g == l.as_bytes()))
+        .map(|l| {
+            let b = l.as_bytes();
+            [b[0], b[1], b[2], b[3], b[4]]
+        })
+        .collect()
+}
+
+fn human_cli(game: &Game, extra: &std::collections::HashMap<String, String>) {
+    let p = human_params(extra);
+    let h = human::Human::new(game, "data/zipf.txt", p.clone());
+    let label = format!("{:?}+{:?} {} h{} {}", p.opening, p.reuse, p.first, p.handoff, if p.end_pool == human::EndPool::Cands { "cands" } else { "vocab" });
+    let t = Instant::now();
+    let s = human::evaluate(&h, &game.answers);
+    println!("{}", s.line(&format!("{label} v{}", p.vocab_size)));
+    println!("    distribution: {}", s.dist_line());
+    let added = nyt_added(game);
+    if !added.is_empty() {
+        println!("{}", human::evaluate(&h, &added).line("  NYT-added answers"));
+    }
+    if let Some(n) = extra.get("sequence").and_then(|n| n.parse::<usize>().ok()) {
+        println!("exploration sequence (rule N): {}", h.fixed_sequence(n).join(" -> "));
+    }
+    if let Some(n) = extra.get("examples").and_then(|n| n.parse::<usize>().ok()) {
+        let stride = game.answers.len() / n;
+        for i in 0..n {
+            println!("{}", h.show(&game.answers[i * stride + stride / 2]));
+        }
+    }
+    eprintln!("({:.1?})", t.elapsed());
+}
+
+/// Screen first words by single-guess entropy, play a subset of games, then rerun the best on all.
+fn human_search(game: &Game, extra: &std::collections::HashMap<String, String>) {
+    use rayon::prelude::*;
+    let base = human_params(extra);
+    let top: usize = extra.get("top").map(|t| t.parse().unwrap()).unwrap_or(300);
+    let all: Vec<u16> = (0..game.answers.len() as u16).collect();
+    let mut ranked: Vec<(usize, f64)> = (0..game.guesses.len())
+        .into_par_iter()
+        .map(|g| (g, strategies::entropy(&game.buckets(g, &all), all.len())))
+        .collect();
+    ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+    let is_b = base.opening == human::Opening::B;
+    let ok = |g: usize| {
+        !is_b || game.guesses[g].iter().filter(|c| b"aeiou".contains(c)).collect::<std::collections::HashSet<_>>().len() <= 1
+    };
+    let mut cand: Vec<usize> = ranked.iter().map(|r| r.0).filter(|&g| ok(g)).take(top).collect();
+    for w in ["soare", "thank"] {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).unwrap();
+        if !cand.contains(&g) {
+            cand.push(g);
+        }
+    }
+    let subset: Vec<Word> = game.answers.iter().step_by(5).copied().collect();
+    let mut scored: Vec<(usize, f64)> = cand
+        .iter()
+        .map(|&g| {
+            let mut p = base.clone();
+            p.first = word_str(&game.guesses[g]).to_lowercase();
+            p.end_pool = human::EndPool::Cands; // cheap screening
+            let h = human::Human::new(game, "data/zipf.txt", p);
+            (g, human::evaluate(&h, &subset).avg)
+        })
+        .collect();
+    scored.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+    println!("screened {} first words on {} games ({:?}+{:?}); top 10 rerun on all {}:", cand.len(), subset.len(), base.opening, base.reuse, game.answers.len());
+    for &(g, a) in scored.iter().take(10) {
+        let mut p = base.clone();
+        p.first = word_str(&game.guesses[g]).to_lowercase();
+        let h = human::Human::new(game, "data/zipf.txt", p);
+        let s = human::evaluate(&h, &game.answers);
+        println!("  {}  subset {:.4}  full {:.4}  fails {}", word_str(&game.guesses[g]), a, s.avg, s.fails);
+    }
+    for w in ["soare", "thank"] {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).unwrap();
+        let pos = scored.iter().position(|x| x.0 == g).unwrap() + 1;
+        println!("  {} ranks {} of {} in screening (subset avg {:.4})", w.to_uppercase(), pos, scored.len(), scored[pos - 1].1);
+    }
 }

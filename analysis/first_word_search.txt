@@ -1,0 +1,56 @@
+=== opening A reuse N
+screened 301 first words on 462 games (A+N); top 10 rerun on all 2309:
+  CARET  subset 3.7532  full 3.7644  fails 1
+  CRONE  subset 3.7532  full 3.7596  fails 2
+  CARTE  subset 3.7554  full 3.7648  fails 0
+  CRATE  subset 3.7576  full 3.7713  fails 2
+  CARES  subset 3.7641  full 3.7951  fails 3
+  TARES  subset 3.7684  full 3.7817  fails 4
+  CATER  subset 3.7706  full 3.7908  fails 3
+  CRINE  subset 3.7706  full 3.8077  fails 4
+  SNARE  subset 3.7727  full 3.8476  fails 2
+  TRACE  subset 3.7749  full 3.7765  fails 2
+  SOARE ranks 286 of 301 in screening (subset avg 3.9848)
+  THANK ranks 165 of 301 in screening (subset avg 3.8723)
+=== opening A reuse Y
+screened 301 first words on 462 games (A+Y); top 10 rerun on all 2309:
+  CRATE  subset 3.7771  full 3.7683  fails 4
+  CARES  subset 3.7922  full 3.8086  fails 3
+  CRONE  subset 3.7922  full 3.7757  fails 2
+  SNARE  subset 3.7987  full 3.8471  fails 6
+  REACT  subset 3.7987  full 3.8034  fails 3
+  TRACE  subset 3.8074  full 3.7817  fails 4
+  CARTE  subset 3.8074  full 3.7796  fails 2
+  CARSE  subset 3.8074  full 3.8099  fails 3
+  SCARE  subset 3.8074  full 3.8298  fails 8
+  PRATE  subset 3.8117  full 3.8229  fails 7
+  SOARE ranks 191 of 301 in screening (subset avg 3.9437)
+  THANK ranks 267 of 301 in screening (subset avg 3.9913)
+=== opening B reuse N
+screened 302 first words on 462 games (B+N); top 10 rerun on all 2309:
+  SOARE  subset 3.7835  full 3.7748  fails 4
+  CARTS  subset 3.8225  full 3.8610  fails 2
+  DERTH  subset 3.8333  full 3.8952  fails 2
+  CLANS  subset 3.8593  full 3.8987  fails 2
+  BRACT  subset 3.8615  full 3.8809  fails 5
+  LERPS  subset 3.8615  full 3.8987  fails 2
+  DRANT  subset 3.8636  full 3.8896  fails 1
+  CHART  subset 3.8636  full 3.8930  fails 6
+  CHERT  subset 3.8636  full 3.9000  fails 5
+  PERNS  subset 3.8636  full 3.9255  fails 1
+  SOARE ranks 1 of 302 in screening (subset avg 3.7835)
+  THANK ranks 216 of 302 in screening (subset avg 3.9719)
+=== opening B reuse Y
+screened 302 first words on 462 games (B+Y); top 10 rerun on all 2309:
+  SOARE  subset 3.7771  full 3.7882  fails 5
+  LERPS  subset 3.8203  full 3.8718  fails 0
+  PERNS  subset 3.8290  full 3.9052  fails 0
+  CARTS  subset 3.8550  full 3.8740  fails 2
+  PLANT  subset 3.8571  full 3.8683  fails 1
+  SHRED  subset 3.8571  full 3.8757  fails 1
+  PLANS  subset 3.8593  full 3.8865  fails 0
+  CANST  subset 3.8615  full 3.8891  fails 1
+  SHERD  subset 3.8615  full 3.9047  fails 3
+  CLASP  subset 3.8615  full 3.8688  fails 3
+  SOARE ranks 1 of 302 in screening (subset avg 3.7771)
+  THANK ranks 252 of 302 in screening (subset avg 3.9870)

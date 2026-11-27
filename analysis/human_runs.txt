@@ -1,0 +1,91 @@
+## 1. Four combinations (vocab 5000, handoff 10), endgame guesses from candidates only
+A+N soare h10 cands v5000 n=2309 avg 3.9706 fails 29 (1.26%) worst 8 handoff 99.2% (after guess 2.3) truth outside vocab 71
+A+Y soare h10 cands v5000 n=2309 avg 3.9467 fails 42 (1.82%) worst 10 handoff 98.6% (after guess 2.3) truth outside vocab 71
+B+N thank h10 cands v5000 n=2309 avg 4.0117 fails 7 (0.30%) worst 8 handoff 99.2% (after guess 2.4) truth outside vocab 71
+B+Y thank h10 cands v5000 n=2309 avg 4.0134 fails 13 (0.56%) worst 8 handoff 99.2% (after guess 2.4) truth outside vocab 71
+
+## 2. Same, endgame may also guess any vocabulary word
+A+N soare h10 vocab v5000 n=2309 avg 3.9550 fails 6 (0.26%) worst 7 handoff 99.2% (after guess 2.3) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9229 fails 15 (0.65%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+B+N thank h10 vocab v5000 n=2309 avg 4.0156 fails 2 (0.09%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0147 fails 1 (0.04%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+
+## 3. Vocabulary size (handoff 10, endpool vocab)
+A+N soare h10 vocab v3000 n=2309 avg 3.8844 fails 13 (0.56%) worst 8 handoff 94.7% (after guess 2.0) truth outside vocab 531
+A+Y soare h10 vocab v3000 n=2309 avg 3.8796 fails 14 (0.61%) worst 8 handoff 93.7% (after guess 2.0) truth outside vocab 531
+B+N thank h10 vocab v3000 n=2309 avg 3.9727 fails 7 (0.30%) worst 9 handoff 93.6% (after guess 2.3) truth outside vocab 531
+B+Y thank h10 vocab v3000 n=2309 avg 3.9727 fails 6 (0.26%) worst 9 handoff 93.3% (after guess 2.3) truth outside vocab 531
+A+N soare h10 vocab v5000 n=2309 avg 3.9550 fails 6 (0.26%) worst 7 handoff 99.2% (after guess 2.3) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9229 fails 15 (0.65%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+B+N thank h10 vocab v5000 n=2309 avg 4.0156 fails 2 (0.09%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0147 fails 1 (0.04%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+A+N soare h10 vocab v8000 n=2309 avg 4.1221 fails 5 (0.22%) worst 7 handoff 99.7% (after guess 2.5) truth outside vocab 2
+A+Y soare h10 vocab v8000 n=2309 avg 4.0845 fails 16 (0.69%) worst 8 handoff 99.0% (after guess 2.5) truth outside vocab 2
+B+N thank h10 vocab v8000 n=2309 avg 4.1425 fails 1 (0.04%) worst 7 handoff 99.9% (after guess 2.6) truth outside vocab 2
+B+Y thank h10 vocab v8000 n=2309 avg 4.1299 fails 5 (0.22%) worst 7 handoff 99.5% (after guess 2.5) truth outside vocab 2
+A+N soare h10 vocab v12953 n=2309 avg 4.2984 fails 12 (0.52%) worst 7 handoff 99.8% (after guess 2.7) truth outside vocab 0
+A+Y soare h10 vocab v12953 n=2309 avg 4.2720 fails 28 (1.21%) worst 8 handoff 99.1% (after guess 2.6) truth outside vocab 0
+B+N thank h10 vocab v12953 n=2309 avg 4.2728 fails 2 (0.09%) worst 7 handoff 99.9% (after guess 2.8) truth outside vocab 0
+B+Y thank h10 vocab v12953 n=2309 avg 4.2711 fails 9 (0.39%) worst 7 handoff 99.6% (after guess 2.7) truth outside vocab 0
+
+## 4. Handoff threshold (vocab 5000, endpool vocab)
+A+N soare h6 vocab v5000 n=2309 avg 4.0671 fails 7 (0.30%) worst 7 handoff 99.0% (after guess 2.6) truth outside vocab 71
+A+Y soare h6 vocab v5000 n=2309 avg 4.0130 fails 21 (0.91%) worst 8 handoff 98.0% (after guess 2.5) truth outside vocab 71
+B+N thank h6 vocab v5000 n=2309 avg 4.0832 fails 3 (0.13%) worst 7 handoff 99.0% (after guess 2.7) truth outside vocab 71
+B+Y thank h6 vocab v5000 n=2309 avg 4.0888 fails 3 (0.13%) worst 7 handoff 98.8% (after guess 2.7) truth outside vocab 71
+A+N soare h8 vocab v5000 n=2309 avg 4.0100 fails 7 (0.30%) worst 7 handoff 99.1% (after guess 2.4) truth outside vocab 71
+A+Y soare h8 vocab v5000 n=2309 avg 3.9654 fails 16 (0.69%) worst 8 handoff 98.4% (after guess 2.4) truth outside vocab 71
+B+N thank h8 vocab v5000 n=2309 avg 4.0424 fails 2 (0.09%) worst 7 handoff 99.1% (after guess 2.5) truth outside vocab 71
+B+Y thank h8 vocab v5000 n=2309 avg 4.0463 fails 1 (0.04%) worst 7 handoff 99.0% (after guess 2.5) truth outside vocab 71
+A+N soare h10 vocab v5000 n=2309 avg 3.9550 fails 6 (0.26%) worst 7 handoff 99.2% (after guess 2.3) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9229 fails 15 (0.65%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+B+N thank h10 vocab v5000 n=2309 avg 4.0156 fails 2 (0.09%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0147 fails 1 (0.04%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+A+N soare h15 vocab v5000 n=2309 avg 3.8844 fails 5 (0.22%) worst 7 handoff 99.4% (after guess 2.1) truth outside vocab 71
+A+Y soare h15 vocab v5000 n=2309 avg 3.8679 fails 10 (0.43%) worst 8 handoff 99.0% (after guess 2.1) truth outside vocab 71
+B+N thank h15 vocab v5000 n=2309 avg 3.9753 fails 1 (0.04%) worst 7 handoff 99.3% (after guess 2.3) truth outside vocab 71
+B+Y thank h15 vocab v5000 n=2309 avg 3.9753 fails 1 (0.04%) worst 7 handoff 99.3% (after guess 2.3) truth outside vocab 71
+A+N soare h20 vocab v5000 n=2309 avg 3.8458 fails 3 (0.13%) worst 7 handoff 99.6% (after guess 2.0) truth outside vocab 71
+A+Y soare h20 vocab v5000 n=2309 avg 3.8389 fails 9 (0.39%) worst 7 handoff 99.4% (after guess 1.9) truth outside vocab 71
+B+N thank h20 vocab v5000 n=2309 avg 3.9558 fails 1 (0.04%) worst 7 handoff 99.4% (after guess 2.2) truth outside vocab 71
+B+Y thank h20 vocab v5000 n=2309 avg 3.9571 fails 1 (0.04%) worst 7 handoff 99.4% (after guess 2.2) truth outside vocab 71
+A+N soare h30 vocab v5000 n=2309 avg 3.8246 fails 3 (0.13%) worst 7 handoff 99.6% (after guess 1.9) truth outside vocab 71
+A+Y soare h30 vocab v5000 n=2309 avg 3.8233 fails 4 (0.17%) worst 7 handoff 99.6% (after guess 1.9) truth outside vocab 71
+B+N thank h30 vocab v5000 n=2309 avg 3.9272 fails 1 (0.04%) worst 7 handoff 99.5% (after guess 2.1) truth outside vocab 71
+B+Y thank h30 vocab v5000 n=2309 avg 3.9290 fails 1 (0.04%) worst 7 handoff 99.5% (after guess 2.1) truth outside vocab 71
+A+N soare h50 vocab v5000 n=2309 avg 3.7887 fails 3 (0.13%) worst 7 handoff 99.7% (after guess 1.7) truth outside vocab 71
+A+Y soare h50 vocab v5000 n=2309 avg 3.7882 fails 4 (0.17%) worst 7 handoff 99.7% (after guess 1.7) truth outside vocab 71
+B+N thank h50 vocab v5000 n=2309 avg 3.9078 fails 1 (0.04%) worst 7 handoff 99.7% (after guess 2.0) truth outside vocab 71
+B+Y thank h50 vocab v5000 n=2309 avg 3.9099 fails 1 (0.04%) worst 7 handoff 99.7% (after guess 2.0) truth outside vocab 71
+A+N soare h100 vocab v5000 n=2309 avg 3.7432 fails 3 (0.13%) worst 7 handoff 99.8% (after guess 1.4) truth outside vocab 71
+A+Y soare h100 vocab v5000 n=2309 avg 3.7432 fails 3 (0.13%) worst 7 handoff 99.8% (after guess 1.4) truth outside vocab 71
+B+N thank h100 vocab v5000 n=2309 avg 3.8740 fails 2 (0.09%) worst 7 handoff 99.8% (after guess 1.8) truth outside vocab 71
+B+Y thank h100 vocab v5000 n=2309 avg 3.8748 fails 2 (0.09%) worst 7 handoff 99.8% (after guess 1.8) truth outside vocab 71
+
+## 5. Yellow-reuse weight beta (A+Y, B+Y; vocab 5000, handoff 10, endpool vocab)
+A+Y soare h10 vocab v5000 n=2309 avg 3.9311 fails 8 (0.35%) worst 7 handoff 99.2% (after guess 2.3) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0165 fails 2 (0.09%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9298 fails 11 (0.48%) worst 8 handoff 98.8% (after guess 2.3) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0113 fails 2 (0.09%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9229 fails 15 (0.65%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0147 fails 1 (0.04%) worst 7 handoff 99.2% (after guess 2.4) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9311 fails 15 (0.65%) worst 8 handoff 98.5% (after guess 2.3) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0307 fails 3 (0.13%) worst 7 handoff 99.0% (after guess 2.4) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9303 fails 15 (0.65%) worst 8 handoff 98.5% (after guess 2.3) truth outside vocab 71
+B+Y thank h10 vocab v5000 n=2309 avg 4.0446 fails 3 (0.13%) worst 7 handoff 99.1% (after guess 2.5) truth outside vocab 71
+
+## 6. Frequency prior inside the by-hand entropy step (A+Y, handoff 10 / 30, endpool vocab)
+A+Y soare h10 vocab v5000 n=2309 avg 3.9229 fails 15 (0.65%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+A+Y soare h30 vocab v5000 n=2309 avg 3.8233 fails 4 (0.17%) worst 7 handoff 99.6% (after guess 1.9) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9264 fails 17 (0.74%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+A+Y soare h30 vocab v5000 n=2309 avg 3.8216 fails 6 (0.26%) worst 7 handoff 99.6% (after guess 1.9) truth outside vocab 71
+A+Y soare h10 vocab v5000 n=2309 avg 3.9281 fails 17 (0.74%) worst 8 handoff 98.6% (after guess 2.3) truth outside vocab 71
+A+Y soare h30 vocab v5000 n=2309 avg 3.8311 fails 6 (0.26%) worst 7 handoff 99.6% (after guess 1.9) truth outside vocab 71
+
+## 7. Other openers (A+Y, handoff 10, endpool vocab)
+A+Y crane h10 vocab v5000 n=2309 avg 3.9272 fails 11 (0.48%) worst 8 handoff 98.7% (after guess 2.3) truth outside vocab 71
+A+Y slate h10 vocab v5000 n=2309 avg 3.8761 fails 9 (0.39%) worst 8 handoff 98.8% (after guess 2.2) truth outside vocab 71
+A+Y trace h10 vocab v5000 n=2309 avg 3.7817 fails 4 (0.17%) worst 7 handoff 99.0% (after guess 2.1) truth outside vocab 71
+A+Y raise h10 vocab v5000 n=2309 avg 3.9350 fails 9 (0.39%) worst 9 handoff 98.9% (after guess 2.3) truth outside vocab 71
+A+Y arose h10 vocab v5000 n=2309 avg 3.9645 fails 8 (0.35%) worst 8 handoff 98.8% (after guess 2.3) truth outside vocab 71
+A+Y aeros h10 vocab v5000 n=2309 avg 4.0087 fails 17 (0.74%) worst 8 handoff 98.7% (after guess 2.3) truth outside vocab 71

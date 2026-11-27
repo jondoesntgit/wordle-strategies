@@ -30,6 +30,7 @@ Results go to `results/<strategy>.csv` (every game) and `results/<strategy>_summ
 Other strategies: `commonN` / `randomN` (entropy, then most common / random candidate once N or fewer remain),
 `poolcommonZ` / `poolrandomZ` (human-style, no answer list: guess a consistent word with Zipf >= Z, most common or random).
 `data/zipf.txt` comes from `python3 analysis/frequency.py` (needs `pip install wordfreq lemminflect scipy matplotlib`).
+Human-strategy model: `cargo run --release -- human --opening A --reuse N --first trace --vocab 5000 --handoff 20 --endpool vocab --sequence 4` (see `analysis/RESULTS_HUMAN.md`, `analysis/run_human.sh`).
 Analyses: `analysis/RESULTS.md` (root forms, NYT-added answers), `analysis/RESULTS_FREQUENCY.md` (word frequency).
 
 ## Adding a strategy
