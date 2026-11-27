@@ -21,6 +21,15 @@ impl Entropy {
     }
 }
 
+impl Entropy {
+    /// Entropy solver with a forced first guess (index into `game.guesses`).
+    pub fn with_first(g: usize) -> Self {
+        let e = Entropy { first: OnceLock::new() };
+        e.first.set(g).unwrap();
+        e
+    }
+}
+
 impl Default for Entropy {
     fn default() -> Self {
         Self::new()

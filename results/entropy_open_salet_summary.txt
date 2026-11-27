@@ -1,0 +1,13 @@
+strategy:      entropy_open_salet
+answers:       2309  (guess list: 12953)
+opener:        SALET
+avg guesses:   3.4327
+fails (>6):    0 (0.00%)
+worst case:    6
+runtime:       6.66s
+distribution:
+  2:    77 ( 3.33%)
+  3:  1206 (52.23%)
+  4:   978 (42.36%)
+  5:    46 ( 1.99%)
+  6:     2 ( 0.09%)

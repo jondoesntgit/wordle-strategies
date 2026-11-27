@@ -1,0 +1,12 @@
+strategy:      entropy_open_adieu
+answers:       2309  (guess list: 12953)
+opener:        ADIEU
+avg guesses:   3.6241
+fails (>6):    0 (0.00%)
+worst case:    5
+runtime:       23.04s
+distribution:
+  2:    34 ( 1.47%)
+  3:   908 (39.32%)
+  4:  1259 (54.53%)
+  5:   108 ( 4.68%)

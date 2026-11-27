@@ -12,6 +12,19 @@ use wordle::*;
 
 /// Strategies: `entropy`, `commonN` (entropy, then guess the most frequent candidate once
 /// <= N remain), `randomN` (same but a random candidate; vary with --seed).
+struct OpenEntropy {
+    inner: Entropy,
+    name: String,
+}
+impl Strategy for OpenEntropy {
+    fn name(&self) -> String {
+        self.name.clone()
+    }
+    fn choose(&self, game: &Game, history: &[(usize, u8)], candidates: &[u16]) -> usize {
+        self.inner.choose(game, history, candidates)
+    }
+}
+
 fn make_strategy(name: &str, game: &Game, seed: u64) -> Box<dyn Strategy> {
     let endgame = |prefix: &str, mode: Endgame| -> Option<Box<dyn Strategy>> {
         let n: usize = name.strip_prefix(prefix)?.parse().ok()?;
@@ -19,6 +32,10 @@ fn make_strategy(name: &str, game: &Game, seed: u64) -> Box<dyn Strategy> {
     };
     if name == "entropy" {
         return Box::new(Entropy::new());
+    }
+    if let Some(w) = name.strip_prefix("open:") {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).expect("opener not in guess list");
+        return Box::new(OpenEntropy { inner: Entropy::with_first(g), name: format!("entropy_open_{w}") });
     }
     // poolcommonZ / poolrandomZ: human-style, no answer list; pool = all words with zipf >= Z.
     for (prefix, mode) in [("poolcommon", Endgame::MostCommon), ("poolrandom", Endgame::Random)] {
@@ -162,6 +179,12 @@ fn main() {
         human_cli(&game, &extra);
         return;
     }
+    match positional.first().map(String::as_str) {
+        Some("opener-stats") => return opener_stats(&game, &extra),
+        Some("rank-openers") => return rank_openers(&game, &extra),
+        Some("second-guess") => return second_guess(&game, &extra),
+        _ => {}
+    }
     if positional.first().map(String::as_str) == Some("human-search") {
         human_search(&game, &extra);
         return;
@@ -264,11 +287,18 @@ fn nyt_added(game: &Game) -> Vec<Word> {
 
 fn human_cli(game: &Game, extra: &std::collections::HashMap<String, String>) {
     let p = human_params(extra);
-    let h = human::Human::new(game, "data/zipf.txt", p.clone());
+    let mut h = human::Human::new(game, "data/zipf.txt", p.clone());
+    if let Some(path) = extra.get("second-table") {
+        h.second_table = Some(load_table(game, path));
+    }
     let label = format!("{:?}+{:?} {} h{} {}", p.opening, p.reuse, p.first, p.handoff, if p.end_pool == human::EndPool::Cands { "cands" } else { "vocab" });
     let t = Instant::now();
     let s = human::evaluate(&h, &game.answers);
     println!("{}", s.line(&format!("{label} v{}", p.vocab_size)));
+    if let Some(path) = extra.get("dump") {
+        let rows: String = game.answers.iter().map(|a| format!("{},{}\n", word_str(a), h.play(a).solved_in)).collect();
+        std::fs::write(path, rows).unwrap();
+    }
     println!("    distribution: {}", s.dist_line());
     let added = nyt_added(game);
     if !added.is_empty() {
@@ -333,4 +363,142 @@ fn human_search(game: &Game, extra: &std::collections::HashMap<String, String>) 
         let pos = scored.iter().position(|x| x.0 == g).unwrap() + 1;
         println!("  {} ranks {} of {} in screening (subset avg {:.4})", w.to_uppercase(), pos, scored.len(), scored[pos - 1].1);
     }
+}
+
+/// CSV lines `pattern,word` (extra columns ignored) -> pattern -> guess index.
+fn load_table(game: &Game, path: &str) -> Vec<Option<usize>> {
+    let mut t = vec![None; 243];
+    for l in std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e}")).lines().skip(1) {
+        let mut it = l.split(',');
+        let (Some(p), Some(w)) = (it.next(), it.next()) else { continue };
+        if let (Ok(p), Some(g)) = (p.parse::<usize>(), game.guesses.iter().position(|x| x == w.trim().to_lowercase().as_bytes())) {
+            t[p] = Some(g);
+        }
+    }
+    t
+}
+
+/// First-guess quality: entropy, expected and worst remaining words (answer list and 5,000-word vocabulary).
+fn opener_stats(game: &Game, extra: &std::collections::HashMap<String, String>) {
+    let words = extra.get("words").cloned().unwrap_or_else(|| "adieu,audio,arose,soare,trace,crate,salet,lions,thank".into());
+    let h = human::Human::new(game, "data/zipf.txt", human_params(extra));
+    let all: Vec<u16> = (0..game.answers.len() as u16).collect();
+    println!("{:<7} {:>8} | answer list: {:>9} {:>6} | 5,000-word vocab: {:>9} {:>6}", "word", "bits", "expected", "worst", "expected", "worst");
+    for w in words.split(',') {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).unwrap_or_else(|| panic!("{w} not allowed"));
+        let b = game.buckets(g, &all);
+        let bits = strategies::entropy(&b, all.len());
+        let exp = b.iter().map(|&n| (n as f64).powi(2)).sum::<f64>() / all.len() as f64;
+        let worst = *b.iter().max().unwrap();
+        let mut vb = [0u32; 243];
+        for &v in &h.vocab {
+            vb[wordle::pattern(&game.guesses[g], &game.guesses[v]) as usize] += 1;
+        }
+        let vexp = vb.iter().map(|&n| (n as f64).powi(2)).sum::<f64>() / h.vocab.len() as f64;
+        println!("{:<7} {:>8.3} | {:>22.1} {:>6} | {:>26.1} {:>6}", w.to_uppercase(), bits, exp, worst, vexp, vb.iter().max().unwrap());
+    }
+}
+
+/// Rank every allowed word as a first guess in the human model: cheap screen on a subset, then full runs.
+fn rank_openers(game: &Game, extra: &std::collections::HashMap<String, String>) {
+    let mut p = human_params(extra);
+    let step: usize = extra.get("step").map(|s| s.parse().unwrap()).unwrap_or(10);
+    let topn: usize = extra.get("top").map(|s| s.parse().unwrap()).unwrap_or(50);
+    let named = ["adieu", "audio", "arose", "soare", "trace", "crate", "salet", "lions", "thank"];
+    let full_pool = p.end_pool;
+    p.end_pool = human::EndPool::Cands; // cheap screen
+    let mut h = human::Human::new(game, "data/zipf.txt", p.clone());
+    let subset: Vec<Word> = game.answers.iter().step_by(step).copied().collect();
+    let t = Instant::now();
+    let mut scores: Vec<(usize, f64)> = Vec::with_capacity(game.guesses.len());
+    for g in 0..game.guesses.len() {
+        h.set_first(g);
+        scores.push((g, human::evaluate(&h, &subset).avg));
+    }
+    eprintln!("screened {} first words on {} games in {:.1?}", scores.len(), subset.len(), t.elapsed());
+    scores.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(a.0.cmp(&b.0)));
+    let rank_of = |g: usize| scores.iter().position(|s| s.0 == g).unwrap() + 1;
+    println!("Stage 1: {} first words, human model (rule {:?}, vocab {}, handoff {}, by-hand step guesses fitting words only), {} of {} answers (every {}th)", scores.len(), p.reuse, p.vocab_size, p.handoff, subset.len(), game.answers.len(), step);
+    println!("  top 15 by screen: {}", scores.iter().take(15).map(|s| format!("{} {:.3}", word_str(&game.guesses[s.0]), s.1)).collect::<Vec<_>>().join(", "));
+    for w in named {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).unwrap();
+        println!("  {} ranks {} of {} (screen avg {:.4})", w.to_uppercase(), rank_of(g), scores.len(), scores[rank_of(g) - 1].1);
+    }
+    // Stage 2
+    p.end_pool = full_pool;
+    let mut h = human::Human::new(game, "data/zipf.txt", p.clone());
+    let mut cand: Vec<usize> = scores.iter().take(topn).map(|s| s.0).collect();
+    for w in named {
+        let g = game.guesses.iter().position(|x| x == w.as_bytes()).unwrap();
+        if !cand.contains(&g) {
+            cand.push(g);
+        }
+    }
+    let mut full: Vec<(usize, human::Summary)> = cand
+        .iter()
+        .map(|&g| {
+            h.set_first(g);
+            (g, human::evaluate(&h, &game.answers))
+        })
+        .collect();
+    full.sort_by(|a, b| a.1.avg.partial_cmp(&b.1.avg).unwrap());
+    println!("\nStage 2: top {} from the screen plus named words, all {} answers, by-hand step may guess any vocabulary word", topn, game.answers.len());
+    println!("  {:<6} {:>7} {:>6} {:>6} {:>9}", "word", "avg", "fails", "worst", "stage1 rank");
+    for (g, s) in &full {
+        println!("  {:<6} {:>7.4} {:>6} {:>6} {:>9}", word_str(&game.guesses[*g]), s.avg, s.fails, s.worst, rank_of(*g));
+    }
+}
+
+/// For every feedback pattern of the first guess, score every vocabulary word as the second guess
+/// over the vocabulary words that still fit. Writes /tmp/sg_<first>_{Q,H}.bin (243 x vocab f32),
+/// /tmp/sg_vocab.txt and analysis/second_guess_<first>.csv.
+fn second_guess(game: &Game, extra: &std::collections::HashMap<String, String>) {
+    use rayon::prelude::*;
+    let mut p = human_params(extra);
+    p.first = extra.get("first").cloned().unwrap_or_else(|| "trace".into());
+    let h = human::Human::new(game, "data/zipf.txt", p.clone());
+    let first = game.guesses.iter().position(|x| x == p.first.as_bytes()).unwrap();
+    let mut groups: Vec<Vec<usize>> = vec![Vec::new(); 243];
+    for &v in &h.vocab {
+        groups[wordle::pattern(&game.guesses[first], &game.guesses[v]) as usize].push(v);
+    }
+    let nv = h.vocab.len();
+    let rows: Vec<(Vec<f32>, Vec<f32>)> = groups
+        .par_iter()
+        .map(|cs| {
+            let mut q = vec![0f32; nv];
+            let mut hh = vec![0f32; nv];
+            if cs.is_empty() {
+                return (q, hh);
+            }
+            for (wi, &w) in h.vocab.iter().enumerate() {
+                let mut counts = [0u32; 243];
+                for &c in cs {
+                    counts[wordle::pattern(&game.guesses[w], &game.guesses[c]) as usize] += 1;
+                }
+                let n = cs.len() as f64;
+                q[wi] = counts.iter().map(|&k| (k as f64).powi(2)).sum::<f64>() as f32;
+                hh[wi] = counts.iter().filter(|&&k| k > 0).map(|&k| { let x = k as f64 / n; -x * x.log2() }).sum::<f64>() as f32;
+            }
+            (q, hh)
+        })
+        .collect();
+    let name = p.first.clone();
+    let bytes = |sel: usize| -> Vec<u8> {
+        rows.iter().flat_map(|r| if sel == 0 { &r.0 } else { &r.1 }.iter().flat_map(|x| x.to_le_bytes())).collect()
+    };
+    std::fs::write(format!("/tmp/sg_{name}_Q.bin"), bytes(0)).unwrap();
+    std::fs::write(format!("/tmp/sg_{name}_H.bin"), bytes(1)).unwrap();
+    std::fs::write("/tmp/sg_vocab.txt", h.vocab.iter().map(|&v| word_str(&game.guesses[v]).to_lowercase() + "\n").collect::<String>()).unwrap();
+    let mut csv = String::from("pattern,best_word_by_remaining,fit,expected_remaining,best_word_by_entropy,entropy_bits,colors\n");
+    for (pi, cs) in groups.iter().enumerate() {
+        if cs.is_empty() {
+            continue;
+        }
+        let bq = (0..nv).min_by(|&a, &b| rows[pi].0[a].partial_cmp(&rows[pi].0[b]).unwrap().then(a.cmp(&b))).unwrap();
+        let bh = (0..nv).max_by(|&a, &b| rows[pi].1[a].partial_cmp(&rows[pi].1[b]).unwrap().then(b.cmp(&a))).unwrap();
+        csv += &format!("{pi},{},{},{:.2},{},{:.3},{}\n", word_str(&game.guesses[h.vocab[bq]]), cs.len(), rows[pi].0[bq] / cs.len() as f32, word_str(&game.guesses[h.vocab[bh]]), rows[pi].1[bh], pattern_str(pi as u8));
+    }
+    std::fs::write(format!("analysis/second_guess_{name}.csv"), csv).unwrap();
+    eprintln!("wrote analysis/second_guess_{name}.csv and /tmp/sg_{name}_*.bin ({} patterns hit)", groups.iter().filter(|g| !g.is_empty()).count());
 }

@@ -1,0 +1,14 @@
+strategy:      entropy_open_audio
+answers:       2309  (guess list: 12953)
+opener:        AUDIO
+avg guesses:   3.6453
+fails (>6):    0 (0.00%)
+worst case:    6
+runtime:       26.49s
+distribution:
+  1:     1 ( 0.04%)
+  2:    42 ( 1.82%)
+  3:   901 (39.02%)
+  4:  1200 (51.97%)
+  5:   161 ( 6.97%)
+  6:     4 ( 0.17%)

@@ -1,0 +1,13 @@
+strategy:      entropy_open_thank
+answers:       2309  (guess list: 12953)
+opener:        THANK
+avg guesses:   3.5964
+fails (>6):    0 (0.00%)
+worst case:    5
+runtime:       11.84s
+distribution:
+  1:     1 ( 0.04%)
+  2:    54 ( 2.34%)
+  3:   897 (38.85%)
+  4:  1281 (55.48%)
+  5:    76 ( 3.29%)

@@ -7,7 +7,7 @@ Code: `src/human.rs`. Re-run everything with `analysis/run_human.sh`; raw output
 
 | | Avg guesses | Fails (>6) |
 |---|---|---|
-| Entropy solver that knows the answer list (SOARE) | 3.464 | 0 |
+| Entropy solver that knows the answer list (SOARE opener; a fixed CRATE opener gets 3.431) | 3.464 | 0 |
 | **Best human-feasible strategy found** (TRACE, then LIONS, switch at ≤20 fits, 5,000 words) | **3.716** | 0.09% (2 games) |
 | Same with a 3,000-word vocabulary | 3.679 | 0.09% (but 4.28 on NYT-added words, see below) |
 | Starting point: SOARE, switch at ≤10 fits | 3.92 | 0.65% |
@@ -19,7 +19,7 @@ So the model closes about 45% of the gap between the SOARE/THANK starting points
 
 ## What mattered, biggest first
 
-1. **Opener choice, not vowel pacing.** Screening 300 first words for each strategy, the best were common-letter words: CARET, CRONE, CARTE, CRATE, TRACE (all about 3.76 to 3.78 at handoff 10), vs SOARE 3.92 to 3.96 and THANK 4.02. SOARE is optimal for the entropy solver but a worse human opener, probably because its feedback is hard to turn into a word you actually know. Full table in `first_word_search.txt` (the 462-game screening scores are noisy; the top 10 were re-run on all 2,309).
+1. **Opener choice, not vowel pacing.** Screening 300 first words for each strategy, the best were common-letter words: CARET, CRONE, CARTE, CRATE, TRACE (all about 3.76 to 3.78 at handoff 10), vs SOARE 3.92 to 3.96 and THANK 4.02. SOARE is the greedy entropy pick (3.464 for the entropy solver), though fixed CRATE or TRACE openers do slightly better there (3.43). SOARE scored worse in the human model mostly because of its memorized follow-up (UNTIL); with a better second guess, CLINT, it reaches 3.73, close to TRACE then LIONS at 3.72 (see `RESULTS_SECOND_GUESS.md`). Full table in `first_word_search.txt` (the 462-game screening scores are noisy; the top 10 were re-run on all 2,309).
 2. **Switch to by-hand entropy earlier.** Raising the handoff from 10 to 20 fits left saves about 0.08 to 0.1 guesses (SOARE: 3.92 to 3.84; TRACE: 3.78 to 3.72). Going to 100 fits saves about 0.18 (SOARE 3.74) but that's not doable on paper.
 3. **Letting the by-hand step use any common word, not just fitting ones.** Cuts failures (mostly from about 1.3% to 0.3% with SOARE) and saves up to 0.02 guesses. For example A+N: 3.971 to 3.955; fails 29 to 6.
 4. **Vocabulary size.** A smaller vocabulary helps because answers are common words: 3,000 words 3.88, 5,000 3.96, 8,000 4.12, all 12,953 4.30 (SOARE, A+N, handoff 10). But a 3,000-word vocabulary misses more answers (the 50 NYT-added words average 4.28 vs 3.88 with 5,000), so 5,000 is the safer choice.

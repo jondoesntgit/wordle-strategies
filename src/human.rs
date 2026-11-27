@@ -59,6 +59,8 @@ pub struct Human<'a> {
     /// Words the opening phase may choose from: the vocabulary plus the first word.
     pool: Vec<usize>,
     first: usize,
+    /// Optional table: pattern after guess 1 -> guess 2 (used while more than `handoff` words fit).
+    pub second_table: Option<Vec<Option<usize>>>,
 }
 
 pub struct Played {
@@ -108,7 +110,7 @@ impl<'a> Human<'a> {
         if !in_vocab[first] {
             pool.push(first);
         }
-        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first }
+        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first, second_table: None }
     }
 
     /// The memorized exploration sequence under rule N (feedback-independent).
@@ -125,6 +127,16 @@ impl<'a> Human<'a> {
             }
         }
         out
+    }
+
+    /// Change the first guess (cheap; keeps the vocabulary).
+    pub fn set_first(&mut self, g: usize) {
+        self.pool.truncate(self.vocab.len());
+        if !self.in_vocab[g] {
+            self.pool.push(g);
+        }
+        self.first = g;
+        self.p.first = word_str(self.word(g)).to_lowercase();
     }
 
     pub fn zipf(&self, g: usize) -> f32 {
@@ -272,12 +284,19 @@ impl<'a> Human<'a> {
             } else if cands.is_empty() {
                 self.fallback_any(&history)
             } else {
+                let from_table = if turn == 1 {
+                    self.second_table.as_ref().and_then(|t| t[history[0].1 as usize])
+                } else {
+                    None
+                };
                 let use_y = self.p.reuse == Reuse::Y && turn >= 2;
-                self.opening_pick(tried, absent, &yellow_free, use_y).unwrap_or_else(|| {
-                    *cands
-                        .iter()
-                        .max_by(|&&a, &&b| self.zipf[a].partial_cmp(&self.zipf[b]).unwrap().then(b.cmp(&a)))
-                        .unwrap()
+                from_table.unwrap_or_else(|| {
+                    self.opening_pick(tried, absent, &yellow_free, use_y).unwrap_or_else(|| {
+                        *cands
+                            .iter()
+                            .max_by(|&&a, &&b| self.zipf[a].partial_cmp(&self.zipf[b]).unwrap().then(b.cmp(&a)))
+                            .unwrap()
+                    })
                 })
             };
             let pat = pattern(self.word(guess), truth);
