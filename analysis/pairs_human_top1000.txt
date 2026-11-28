@@ -1,0 +1,3 @@
+12953 guesses x 2309 answers, pattern table built in 274.38ms
+top 12 letters by answer-list frequency: earotlisncuy
+9312 pairs cover 10..=12 of those letters

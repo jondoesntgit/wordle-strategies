@@ -1,0 +1,48 @@
+12953 guesses x 2309 answers, pattern table built in 322.29ms
+top 12 letters by answer-list frequency: earotlisncuy
+9312 pairs cover 10..=12 of those letters
+
+Human model (vocab 5000, handoff 10, by-hand over vocab; guess 2 fixed):
+pair           coverage       avg   fails  handoff turn
+CRANE TOILS          10    3.7588       3          2.13
+CRONE TAILS          10    3.7596       2          2.14
+CARTE LOINS          10    3.7640       1          2.14
+CARET LIONS          10    3.7644       1          2.13
+CARNS TOILE          10    3.7648       1          2.15
+CARTE LIONS          10    3.7648       0          2.12
+CRATE NOILS          10    3.7661       4          2.14
+CRANS TOILE          10    3.7666       3          2.14
+CRATE LOINS          10    3.7670       3          2.14
+CARTE NOILS          10    3.7683       2          2.13
+CLINE TAROS          10    3.7683       2          2.15
+COALS TRINE          10    3.7687       3          2.14
+COLES RIANT          10    3.7696       4          2.15
+CARET NOILS          10    3.7705       2          2.15
+CRATE LIONS          10    3.7713       2          2.14
+RANCE TOILS          10    3.7718       2          2.13
+CANOE TIRLS          10    3.7726       1          2.15
+CONTE LAIRS          10    3.7726       3          2.13
+CLINT SOARE          10    3.7748       4          2.15
+CRATE LINOS          10    3.7748       3          2.14
+CANER TOILS          10    3.7765       4          2.12
+TRACE LIONS          10    3.7765       2          2.14
+CONTE RAILS          10    3.7774       2          2.13
+CLINE ROAST          10    3.7783       3          2.17
+COLES TRAIN          10    3.7787       6          2.14
+CEORL TAINS          10    3.7796       2          2.16
+CRINE TOLAS          10    3.7800       4          2.14
+RIANT SOCLE          10    3.7804       2          2.13
+CLINE TORAS          10    3.7804       3          2.15
+CAIRN TOLES          10    3.7804       6          2.13
+CARTE LINOS          10    3.7804       1          2.14
+COLTS RAINE          10    3.7813       2          2.14
+CONES LIART          10    3.7813       4          2.16
+CONTE RIALS          10    3.7817       2          2.13
+CALOS TRINE          10    3.7830       3          2.16
+CRINE LOAST          10    3.7835       3          2.18
+CRIES TOLAN          10    3.7835       6          2.15
+NARCS TOILE          10    3.7839       1          2.17
+CARLE OINTS          10    3.7843       1          2.15
+CLOSE RIANT          10    3.7848       1          2.17
+...
+TRACE LIONS          10    3.7765       2          2.14   <- benchmark

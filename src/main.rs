@@ -6,7 +6,7 @@
 use std::fmt::Write as _;
 use std::fs;
 use std::time::Instant;
-use wordle::{human, strategies};
+use wordle::{human, pairs, strategies};
 use wordle::strategies::{Endgame, Entropy, EntropyEndgame, Freq, PoolGreedy};
 use wordle::*;
 
@@ -195,6 +195,11 @@ fn main() {
         return;
     }
 
+    if positional.first().map(String::as_str) == Some("pairs") {
+        pairs::run(&game, &extra);
+        return;
+    }
+
     if positional.first().map(String::as_str) == Some("play") {
         let target = positional.get(1).expect("play ANSWER").to_lowercase();
         let strat = make_strategy(positional.get(2).map(String::as_str).unwrap_or("entropy"), &game, seed);
@@ -306,6 +311,10 @@ fn human_cli(game: &Game, extra: &std::collections::HashMap<String, String>) {
     }
     if let Some(n) = extra.get("sequence").and_then(|n| n.parse::<usize>().ok()) {
         println!("exploration sequence (rule N): {}", h.fixed_sequence(n).join(" -> "));
+    }
+    if let Some(w) = extra.get("answer") {
+        let a = game.answers.iter().position(|x| word_str(x).eq_ignore_ascii_case(w)).expect("answer not in list");
+        println!("{}", h.show(&game.answers[a]));
     }
     if let Some(n) = extra.get("examples").and_then(|n| n.parse::<usize>().ok()) {
         let stride = game.answers.len() / n;

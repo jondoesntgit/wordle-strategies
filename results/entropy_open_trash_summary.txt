@@ -1,0 +1,14 @@
+strategy:      entropy_open_trash
+answers:       2309  (guess list: 12953)
+opener:        TRASH
+avg guesses:   3.4989
+fails (>6):    0 (0.00%)
+worst case:    6
+runtime:       8.62s
+distribution:
+  1:     1 ( 0.04%)
+  2:    51 ( 2.21%)
+  3:  1124 (48.68%)
+  4:  1062 (45.99%)
+  5:    70 ( 3.03%)
+  6:     1 ( 0.04%)

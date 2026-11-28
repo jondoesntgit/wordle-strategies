@@ -5,6 +5,7 @@ use rayon::prelude::*;
 use std::fs;
 
 pub mod human;
+pub mod pairs;
 pub mod strategies;
 
 pub type Word = [u8; 5];

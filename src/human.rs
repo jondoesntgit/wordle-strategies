@@ -47,6 +47,23 @@ pub struct Params {
     pub prior: f32,
 }
 
+
+/// Feedback patterns for every (guess, guess) pair, built once per process: ng x ng bytes.
+static GG: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+
+fn gg_table(game: &Game) -> &'static [u8] {
+    GG.get_or_init(|| {
+        let ng = game.guesses.len();
+        let mut t = vec![0u8; ng * ng];
+        for g in 0..ng {
+            for c in 0..ng {
+                t[g * ng + c] = pattern(&game.guesses[g], &game.guesses[c]);
+            }
+        }
+        t
+    })
+}
+
 pub struct Human<'a> {
     pub game: &'a Game,
     pub p: Params,
@@ -61,6 +78,10 @@ pub struct Human<'a> {
     first: usize,
     /// Optional table: pattern after guess 1 -> guess 2 (used while more than `handoff` words fit).
     pub second_table: Option<Vec<Option<usize>>>,
+    /// Memo for rule-N exploration picks, keyed by (tried letters, absent letters).
+    pick_cache: std::sync::Mutex<std::collections::HashMap<(u32, u32), Option<usize>>>,
+    /// Memo for by-hand entropy picks, keyed by the exact candidate list.
+    entropy_cache: std::sync::Mutex<std::collections::HashMap<Vec<usize>, usize>>,
 }
 
 pub struct Played {
@@ -110,7 +131,7 @@ impl<'a> Human<'a> {
         if !in_vocab[first] {
             pool.push(first);
         }
-        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first, second_table: None }
+        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first, second_table: None, pick_cache: Default::default(), entropy_cache: Default::default() }
     }
 
     /// The memorized exploration sequence under rule N (feedback-independent).
@@ -143,6 +164,10 @@ impl<'a> Human<'a> {
         self.zipf[g]
     }
 
+    fn pat(&self, g: usize, c: usize) -> u8 {
+        gg_table(self.game)[g * self.game.guesses.len() + c]
+    }
+
     fn word(&self, g: usize) -> &Word {
         &self.game.guesses[g]
     }
@@ -150,6 +175,24 @@ impl<'a> Human<'a> {
     /// Pick an exploration guess. `yellow`: per letter, the positions it may still be tried in
     /// (only letters currently yellow and not located), used by rule Y.
     fn opening_pick(
+        &self,
+        tried: u32,
+        absent: u32,
+        yellow_free: &[u8; 26],
+        use_yellow: bool,
+    ) -> Option<usize> {
+        if !use_yellow {
+            if let Some(&hit) = self.pick_cache.lock().unwrap().get(&(tried, absent)) {
+                return hit;
+            }
+            let r = self.opening_pick_uncached(tried, absent, yellow_free, false);
+            self.pick_cache.lock().unwrap().insert((tried, absent), r);
+            return r;
+        }
+        self.opening_pick_uncached(tried, absent, yellow_free, use_yellow)
+    }
+
+    fn opening_pick_uncached(
         &self,
         tried: u32,
         absent: u32,
@@ -211,6 +254,18 @@ impl<'a> Human<'a> {
         if cands.len() == 1 {
             return cands[0];
         }
+        if self.p.prior == 0.0 {
+            if let Some(&g) = self.entropy_cache.lock().unwrap().get(cands) {
+                return g;
+            }
+            let g = self.entropy_pick_uncached(cands);
+            self.entropy_cache.lock().unwrap().insert(cands.to_vec(), g);
+            return g;
+        }
+        self.entropy_pick_uncached(cands)
+    }
+
+    fn entropy_pick_uncached(&self, cands: &[usize]) -> usize {
         let pool: Vec<usize> = match self.p.end_pool {
             EndPool::Cands => cands.to_vec(),
             EndPool::Vocab => {
@@ -224,19 +279,27 @@ impl<'a> Human<'a> {
         let wts: Vec<f64> = cands.iter().map(|&c| ((self.p.prior * self.zipf[c]) as f64).exp()).collect();
         let total: f64 = wts.iter().sum();
         let mut best: Option<(f64, bool, f32, usize)> = None;
+        let mut buf: Vec<(u8, f64)> = Vec::with_capacity(cands.len());
         for &g in &pool {
-            let mut mass = [0f64; 243];
+            // Sparse entropy: only the (few) candidates matter, so sort their patterns instead of
+            // scanning all 243 buckets for every pool word.
+            buf.clear();
             for (i, &c) in cands.iter().enumerate() {
-                mass[pattern(self.word(g), self.word(c)) as usize] += wts[i];
+                buf.push((self.pat(g, c), wts[i]));
             }
-            let h: f64 = mass
-                .iter()
-                .filter(|&&m| m > 0.0)
-                .map(|&m| {
-                    let q = m / total;
-                    -q * q.log2()
-                })
-                .sum();
+            buf.sort_unstable_by_key(|x| x.0);
+            let mut h = 0.0f64;
+            let mut k = 0;
+            while k < buf.len() {
+                let pv = buf[k].0;
+                let mut m = 0.0;
+                while k < buf.len() && buf[k].0 == pv {
+                    m += buf[k].1;
+                    k += 1;
+                }
+                let q = m / total;
+                h -= q * q.log2();
+            }
             // Round so float noise doesn't beat the "prefer a candidate" tie-break.
             let h = (h * 1e9).round() / 1e9;
             let is_c = cands.contains(&g);
@@ -259,7 +322,7 @@ impl<'a> Human<'a> {
     /// Most common word consistent with the history among *all* allowed words (last resort).
     fn fallback_any(&self, history: &[(usize, u8)]) -> usize {
         (0..self.game.guesses.len())
-            .filter(|&c| history.iter().all(|&(g, p)| pattern(self.word(g), self.word(c)) == p))
+            .filter(|&c| history.iter().all(|&(g, p)| self.pat(g, c) == p))
             .max_by(|&a, &b| self.zipf[a].partial_cmp(&self.zipf[b]).unwrap().then(b.cmp(&a)))
             .unwrap_or(self.first)
     }
@@ -306,7 +369,7 @@ impl<'a> Human<'a> {
                 cands_after.push(1);
                 break;
             }
-            cands.retain(|&c| pattern(self.word(guess), self.word(c)) == pat);
+            cands.retain(|&c| self.pat(guess, c) == pat);
             cands_after.push(cands.len());
 
             // Update what we know.
