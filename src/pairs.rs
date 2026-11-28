@@ -133,6 +133,34 @@ pub fn run(game: &Game, extra: &HashMap<String, String>) {
     println!("{} pairs cover {}..={} of those letters", pairs.len(), min_cov, max_cov);
 
     // Cheap screen on the answer list; keep the best `keep` pairs.
+    if let Some(d) = extra.get("detail") {
+        let (wa, wb) = d.split_once(',').expect("--detail A,B");
+        let idx = |w: &str| game.guesses.iter().position(|x| x == w.to_lowercase().as_bytes()).expect("word");
+        let (a, b) = (idx(wa), idx(wb));
+        let p = human::Params {
+            opening: Opening::A, reuse: Reuse::N, vocab_size: 5000, handoff: threshold,
+            first: wa.to_lowercase(), end_pool: EndPool::Vocab, beta: 1.0, prior: 0.0,
+        };
+        let mut h = Human::new(game, "data/zipf.txt", p);
+        h.second_table = Some(vec![Some(b); NUM_PATTERNS]);
+        let sm = human::evaluate(&h, &game.answers);
+        println!("avg {:.4} fails {} worst {} dist(by guesses, index 0 = 1 guess) {:?}", sm.avg, sm.fails, sm.worst, sm.dist);
+        let plays: Vec<_> = game.answers.iter().map(|t| h.play(t)).collect();
+        let n = plays.len() as f64;
+        let mut by_turn = std::collections::BTreeMap::new();
+        for p in &plays { *by_turn.entry(p.handoff_after).or_insert(0usize) += 1; }
+        println!("{wa}->{wb}: handoff (by-hand entropy starts) after N guesses:");
+        for (k, v) in &by_turn { println!("  {:?}: {} ({:.1}%)", k, v, 100.0 * *v as f64 / n); }
+        for t in 0..3 {
+            let mut c: Vec<usize> = plays.iter().filter_map(|p| p.cands_after.get(t).copied()).collect();
+            c.sort();
+            let le = c.iter().filter(|&&x| x <= threshold).count();
+            println!("after guess {}: vocab words left median {} mean {:.1}; <= {} left in {:.1}% of answers",
+                t + 1, c[c.len() / 2], c.iter().sum::<usize>() as f64 / c.len() as f64, threshold, 100.0 * le as f64 / n);
+        }
+        return;
+    }
+
     let rank_by_sim = extra.get("rank").map(String::as_str) == Some("sim");
     let mut scored: Vec<(f64, usize, usize)> = if rank_by_sim {
         // Rank every pair by the cheap candidate-only simulation (fast: ~0.2 s per 100 pairs).

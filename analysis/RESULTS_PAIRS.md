@@ -32,3 +32,12 @@ Of the top 100 pairs, S is last in 86 occurrences, first in 7, fourth in 7.
 So S-first is not bad (about 0.016 behind, within noise); S-second and no-S are clearly worse.
 Why S-last wins is not tested; a likely reason is that C R A N E style words use the
 best positions for the other letters and S-final guess words are plentiful.
+
+## Recommended: CLINE then ROAST (S not last)
+
+Human model 3.7783, 3 fails, worst 7. Ties TRACE LIONS (3.7765); trails CRANE TOILS (3.7588) by ~0.02.
+CLINE: every letter in its most common position. ROAST: O2 A3 T5 most common, S4 second most common, R1 weak.
+Two-guess information on the 2,309 answers: 9.61 bits, 4.4 answers left on average, 91.7% down to <=10
+(TRACE LIONS 4.7 and 89.0%; CRANE TOILS 4.4 and 92.4%). Handoff to by-hand entropy: after guess 2 in 76.8%, after guess 3 in 97.1%.
+Held fixed on letter set, S-last was better than S-elsewhere in only 45% of 55 sets (mean -0.002).
+`wordle pairs --detail CLINE,ROAST` prints these numbers.
