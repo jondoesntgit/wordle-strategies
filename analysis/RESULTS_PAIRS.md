@@ -41,3 +41,21 @@ Two-guess information on the 2,309 answers: 9.61 bits, 4.4 answers left on avera
 (TRACE LIONS 4.7 and 89.0%; CRANE TOILS 4.4 and 92.4%). Handoff to by-hand entropy: after guess 2 in 76.8%, after guess 3 in 97.1%.
 Held fixed on letter set, S-last was better than S-elsewhere in only 45% of 55 sets (mean -0.002).
 `wordle pairs --detail CLINE,ROAST` prints these numbers.
+
+## Can CLINE then ROAST never fail? (2,359 words = 2,309 answers + 50 NYT-added, data/answers_all.txt)
+
+Fail = more than 6 guesses. Command: `wordle pairs --detail CLINE,ROAST [--threshold N --endpool vocab|all|cands --vocab N] --answers data/answers_all.txt`.
+
+| Variant after CLINE, ROAST | Avg | Fails |
+|---|---|---|
+| As built (handoff at 10 words, vocab pool) | 3.780 | 3: FOLLY, PARER, WOOER |
+| Handoff at 20 words | 3.731 | 4: FOLLY, GAZER, PARER, WOOER |
+| Handoff at 30 words | 3.722 | 3: GAZER, PARER, WOOER |
+| Handoff at 10, splitter may be any allowed word | 3.780 | 2: PARER, WOOER |
+| Handoff at 20, splitter any allowed word | 3.727 | 2: PARER, WOOER |
+| Pure entropy over all 12,953 words after the two fixed guesses | 3.875 | 0 (worst 6) |
+
+Failures are rhyme-family traps (-OLLY, -AGER/-APER/-AVER, -OOER/-OKER/-OFER) with double letters. PARER, WOOER and
+GAZER are outside the 5,000-word vocabulary, so the human model never lists them. Bigger vocabularies (8,000+) create
+more failures (BERRY, FERRY, WAFER, WAVER). A rule that widens the candidate list to all allowed words after a guess with
+4 greens fixed PARER but caused BERRY, HOBBY, JELLY and SEVER to fail, so it was worse.

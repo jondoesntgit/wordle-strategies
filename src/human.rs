@@ -31,6 +31,8 @@ pub enum EndPool {
     Cands,
     /// May also guess any other vocabulary word that splits the candidates better.
     Vocab,
+    /// Any allowed guess (ceiling test; not human-feasible).
+    All,
 }
 
 #[derive(Clone, Debug)]
@@ -78,6 +80,12 @@ pub struct Human<'a> {
     first: usize,
     /// Optional table: pattern after guess 1 -> guess 2 (used while more than `handoff` words fit).
     pub second_table: Option<Vec<Option<usize>>>,
+    /// Trap rule: after a guess with at least this many greens (turn >= 3), widen the candidate list to every allowed word that fits.
+    pub trap: Option<u32>,
+    /// Frequency prior used to weight the widened candidates.
+    pub trap_prior: f32,
+    /// Trap rule only fires when at most this many vocabulary candidates remain.
+    pub trap_cmax: usize,
     /// Memo for rule-N exploration picks, keyed by (tried letters, absent letters).
     pick_cache: std::sync::Mutex<std::collections::HashMap<(u32, u32), Option<usize>>>,
     /// Memo for by-hand entropy picks, keyed by the exact candidate list.
@@ -131,7 +139,7 @@ impl<'a> Human<'a> {
         if !in_vocab[first] {
             pool.push(first);
         }
-        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first, second_table: None, pick_cache: Default::default(), entropy_cache: Default::default() }
+        Human { game, p, zipf, vocab, in_vocab, mask, weight, pool, first, second_table: None, trap: None, trap_prior: 1.0, trap_cmax: usize::MAX, pick_cache: Default::default(), entropy_cache: Default::default() }
     }
 
     /// The memorized exploration sequence under rule N (feedback-independent).
@@ -266,8 +274,14 @@ impl<'a> Human<'a> {
     }
 
     fn entropy_pick_uncached(&self, cands: &[usize]) -> usize {
-        let pool: Vec<usize> = match self.p.end_pool {
+        let pool = self.default_pool(cands);
+        self.entropy_pick_in(cands, &pool, self.p.prior)
+    }
+
+    fn default_pool(&self, cands: &[usize]) -> Vec<usize> {
+        match self.p.end_pool {
             EndPool::Cands => cands.to_vec(),
+            EndPool::All => (0..self.game.guesses.len()).collect(),
             EndPool::Vocab => {
                 let mut v = self.vocab.clone();
                 if !v.iter().any(|&x| x == self.first) {
@@ -275,12 +289,15 @@ impl<'a> Human<'a> {
                 }
                 v
             }
-        };
-        let wts: Vec<f64> = cands.iter().map(|&c| ((self.p.prior * self.zipf[c]) as f64).exp()).collect();
+        }
+    }
+
+    fn entropy_pick_in(&self, cands: &[usize], pool: &[usize], prior: f32) -> usize {
+        let wts: Vec<f64> = cands.iter().map(|&c| ((prior * self.zipf[c]) as f64).exp()).collect();
         let total: f64 = wts.iter().sum();
         let mut best: Option<(f64, bool, f32, usize)> = None;
         let mut buf: Vec<(u8, f64)> = Vec::with_capacity(cands.len());
-        for &g in &pool {
+        for &g in pool {
             // Sparse entropy: only the (few) candidates matter, so sort their patterns instead of
             // scanning all 243 buckets for every pool word.
             buf.clear();
@@ -327,6 +344,24 @@ impl<'a> Human<'a> {
             .unwrap_or(self.first)
     }
 
+    /// True when the trap rule is on and the last guess had at least `trap` greens.
+    fn trap_hit(&self, history: &[(usize, u8)], turn: usize, ncands: usize) -> bool {
+        match (self.trap, history.last()) {
+            (Some(k), Some(&(_, p))) if turn >= 3 && ncands <= self.trap_cmax => {
+                let mut q = p;
+                let mut greens = 0;
+                for _ in 0..5 {
+                    if q % 3 == 2 {
+                        greens += 1;
+                    }
+                    q /= 3;
+                }
+                greens >= k
+            }
+            _ => false,
+        }
+    }
+
     pub fn play(&self, truth: &Word) -> Played {
         let mut cands: Vec<usize> = self.vocab.clone();
         let mut history: Vec<(usize, u8)> = Vec::new();
@@ -341,6 +376,18 @@ impl<'a> Human<'a> {
         for turn in 0..MAX_TURNS {
             let guess = if turn == 0 {
                 self.first
+            } else if self.trap_hit(&history, turn, cands.len()) {
+                handoff_after.get_or_insert(turn);
+                let wide: Vec<usize> = (0..self.game.guesses.len())
+                    .filter(|&c| history.iter().all(|&(g, p)| self.pat(g, c) == p))
+                    .collect();
+                if wide.len() <= 1 {
+                    wide.first().copied().unwrap_or(self.first)
+                } else {
+                    let mut pool = self.default_pool(&wide);
+                    pool.extend(wide.iter().copied());
+                    self.entropy_pick_in(&wide, &pool, self.trap_prior)
+                }
             } else if !cands.is_empty() && cands.len() <= self.p.handoff {
                 handoff_after.get_or_insert(turn);
                 self.entropy_pick(&cands)

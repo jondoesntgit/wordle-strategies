@@ -138,15 +138,26 @@ pub fn run(game: &Game, extra: &HashMap<String, String>) {
         let idx = |w: &str| game.guesses.iter().position(|x| x == w.to_lowercase().as_bytes()).expect("word");
         let (a, b) = (idx(wa), idx(wb));
         let p = human::Params {
-            opening: Opening::A, reuse: Reuse::N, vocab_size: 5000, handoff: threshold,
-            first: wa.to_lowercase(), end_pool: EndPool::Vocab, beta: 1.0, prior: 0.0,
+            opening: Opening::A, reuse: Reuse::N, vocab_size: get("vocab", 5000), handoff: threshold,
+            first: wa.to_lowercase(), end_pool: match extra.get("endpool").map(String::as_str) { Some("cands") => EndPool::Cands, Some("all") => EndPool::All, _ => EndPool::Vocab }, beta: 1.0, prior: 0.0,
         };
         let mut h = Human::new(game, "data/zipf.txt", p);
         h.second_table = Some(vec![Some(b); NUM_PATTERNS]);
+        h.trap_prior = extra.get("trap-prior").and_then(|v| v.parse().ok()).unwrap_or(1.0);
+        h.trap_cmax = extra.get("trap-cmax").and_then(|v| v.parse().ok()).unwrap_or(usize::MAX);
+        h.trap = extra.get("trap").and_then(|v| v.parse().ok());
         let sm = human::evaluate(&h, &game.answers);
         println!("avg {:.4} fails {} worst {} dist(by guesses, index 0 = 1 guess) {:?}", sm.avg, sm.fails, sm.worst, sm.dist);
         let plays: Vec<_> = game.answers.iter().map(|t| h.play(t)).collect();
         let n = plays.len() as f64;
+        let bad: Vec<String> = plays.iter().zip(game.answers.iter()).filter(|(p, _)| p.solved_in > 6 || p.solved_in == 0).map(|(p, w)| format!("{}({}{})", word_str(w), p.solved_in, if p.truth_in_vocab { "" } else { ",out-of-vocab" })).collect();
+        println!("failures (>6 guesses): {}", bad.join(" "));
+        for (p, w) in plays.iter().zip(game.answers.iter()) {
+            if p.solved_in > 6 {
+                let line: Vec<String> = p.history.iter().map(|&(g, pt)| format!("{} {}", word_str(&game.guesses[g]), crate::pattern_str(pt))).collect();
+                println!("  {}: {} | cands after each: {:?}", word_str(w), line.join(" > "), p.cands_after);
+            }
+        }
         let mut by_turn = std::collections::BTreeMap::new();
         for p in &plays { *by_turn.entry(p.handoff_after).or_insert(0usize) += 1; }
         println!("{wa}->{wb}: handoff (by-hand entropy starts) after N guesses:");
