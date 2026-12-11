@@ -1,0 +1,24 @@
+SLATE CRONY (follow-ups ['humid', 'group']): avg 3.9190 fails 11
+
+top single rules (gain in avg guesses over all games):
+⬜🟨⬜⬜🟨 OILER gain 0.0093 games 62 words fit 110 left CRONY 13.1 vs 6.1
+⬜⬜⬜🟨🟨 DETER gain 0.0076 games 72 words fit 116 left CRONY 11.9 vs 5.0
+⬜🟨🟨⬜⬜ RALLY gain 0.0076 games 58 words fit 109 left CRONY 9.3 vs 6.7
+⬜⬜⬜⬜🟩 GROIN gain 0.0068 games 108 words fit 160 left CRONY 9.3 vs 5.7
+⬜🟨⬜⬜⬜ GILLY gain 0.0064 games 87 words fit 122 left CRONY 7.2 vs 4.9
+⬜⬜🟨⬜🟨 RACED gain 0.0059 games 62 words fit 145 left CRONY 20.7 vs 9.6
+⬜⬜⬜🟨⬜ TONIC gain 0.0051 games 90 words fit 117 left CRONY 6.5 vs 4.4
+⬜🟨🟨⬜🟨 RANDY gain 0.0047 games 31 words fit 48 left CRONY 9.7 vs 4.0
+⬜⬜🟨🟨⬜ TAINT gain 0.0047 games 52 words fit 85 left CRONY 6.7 vs 4.7
+🟩⬜⬜⬜🟨 WIRED gain 0.0042 games 29 words fit 66 left CRONY 16.8 vs 3.3
+⬜🟨⬜🟨⬜ GUILT gain 0.0042 games 14 words fit 20 left CRONY 3.5 vs 1.7
+🟩⬜⬜🟨⬜ PINOT gain 0.0042 games 39 words fit 51 left CRONY 6.7 vs 3.1
+🟩🟨⬜⬜⬜ WILLY gain 0.0042 games 18 words fit 30 left CRONY 4.9 vs 1.7
+⬜⬜⬜🟨🟩 CHIRP gain 0.0034 games 18 words fit 25 left CRONY 2.6 vs 1.6
+⬜⬜🟨🟨🟨 TATAR gain 0.0034 games 25 words fit 47 left CRONY 11.9 vs 4.1
+top 1 rules: avg 3.9097 fails 11
+top 3 rules: avg 3.8944 fails 10
+top 5 rules: avg 3.8813 fails 9
+top 10 rules: avg 3.8567 fails 6
+top 20 rules: avg 3.8224 fails 6
+top 124 rules: avg 3.7902 fails 6
