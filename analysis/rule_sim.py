@@ -3,7 +3,7 @@ import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data')+'/'
 rd=lambda f:[x.strip().lower() for x in open(D+f) if x.strip()]
 V=rd('vocab5000.txt'); A=rd('answers_all.txt'); G=rd('allowed.txt')
-fixed=['cline','roast','dumpy','fight']
+fixed=os.environ.get('FIXED','cline,roast,dumpy,fight').split(',')
 pool=list(dict.fromkeys(V+fixed))
 words=list(dict.fromkeys(V+A))           # possible truths/candidates universe
 idx={w:i for i,w in enumerate(words)}
