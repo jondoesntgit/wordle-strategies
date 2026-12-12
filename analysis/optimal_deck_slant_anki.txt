@@ -1,21 +1,21 @@
 #separator:tab
 #html:true
 #tags column:3
-#1 SLANT ⬜⬜⬜⬜⬜	<b>CORED</b><br>326 answers fit: 326 answers<br>after CORED: low 1 / median 7 / high 19 left<br>these games finish in 3.82 on average, worst 5	level2
-#2 SLANT ⬜⬜🟨⬜⬜	<b>CORED</b><br>157 answers fit: 157 answers<br>after CORED: low 1 / median 4 / high 14 left<br>these games finish in 3.69 on average, worst 5	level2
-#3 SLANT ⬜🟨⬜⬜⬜	<b>RILLE</b><br>147 answers fit: 147 answers<br>after RILLE: low 1 / median 5 / high 13 left<br>these games finish in 3.77 on average, worst 5	level2
-#4 SLANT ⬜⬜⬜⬜🟨	<b>TORTE</b><br>133 answers fit: 133 answers<br>after TORTE: low 1 / median 4 / high 9 left<br>these games finish in 3.66 on average, worst 5	level2
-#5 SLANT ⬜⬜⬜🟨⬜	<b>DINER</b> (could be the answer)<br>122 answers fit: 122 answers<br>after DINER: low 0 / median 4 / high 9 left<br>these games finish in 3.66 on average, worst 5	level2
-#6 SLANT ⬜🟨🟨⬜⬜	<b>LOREL</b><br>85 answers fit: 85 answers<br>after LOREL: low 1 / median 3 / high 12 left<br>these games finish in 3.65 on average, worst 5	level2
-#7 SLANT 🟩⬜⬜⬜⬜	<b>HIREE</b><br>76 answers fit: 76 answers<br>after HIREE: low 1 / median 2 / high 8 left<br>these games finish in 3.51 on average, worst 4	level2
-#8 SLANT 🟨⬜⬜⬜⬜	<b>ROUSE</b> (could be the answer)<br>75 answers fit: 75 answers<br>after ROUSE: low 0 / median 2 / high 10 left<br>these games finish in 3.51 on average, worst 5	level2
-#9 SLANT ⬜⬜🟩⬜⬜	<b>CRUDE</b><br>68 answers fit: 68 answers<br>after CRUDE: low 1 / median 2 / high 6 left<br>these games finish in 3.54 on average, worst 5	level2
-#10 SLANT ⬜⬜🟨🟨⬜	<b>CROME</b><br>62 answers fit: 62 answers<br>after CROME: low 1 / median 2 / high 7 left<br>these games finish in 3.47 on average, worst 4	level2
-#11 SLANT ⬜⬜⬜🟩⬜	<b>ROUGE</b><br>57 answers fit: 57 answers<br>after ROUGE: low 1 / median 2 / high 6 left<br>these games finish in 3.53 on average, worst 5	level2
-#12 SLANT ⬜⬜🟨⬜🟨	<b>TATER</b><br>55 answers fit: 55 answers<br>after TATER: low 1 / median 2 / high 8 left<br>these games finish in 3.60 on average, worst 5	level2
-#13 SLANT ⬜⬜⬜⬜🟩	<b>CRIED</b><br>55 answers fit: 55 answers<br>after CRIED: low 1 / median 2 / high 7 left<br>these games finish in 3.36 on average, worst 5	level2
-#14 SLANT ⬜🟩⬜⬜⬜	<b>CUBED</b><br>53 answers fit: 53 answers<br>after CUBED: low 1 / median 2 / high 4 left<br>these games finish in 3.43 on average, worst 4	level2
-#15 SLANT 🟩⬜⬜⬜🟨	<b>MOIRE</b><br>32 answers fit: 32 answers<br>after MOIRE: low 1 / median 2 / high 3 left<br>these games finish in 3.44 on average, worst 4	level2
+#1 SLANT ⬜⬜⬜⬜⬜	<b>CORED</b><br>326 answers fit: e.g. WHICH WHERE EVERY GROUP POWER ORDER<br>after CORED: low 1 / median 7 / high 19 left<br>these games finish in 3.82 on average, worst 5	level2
+#2 SLANT ⬜⬜🟨⬜⬜	<b>CORED</b><br>157 answers fit: e.g. MAYBE HAPPY MAJOR MEDIA MARCH ABOVE<br>after CORED: low 1 / median 4 / high 14 left<br>these games finish in 3.69 on average, worst 5	level2
+#3 SLANT ⬜🟨⬜⬜⬜	<b>RILLE</b><br>147 answers fit: e.g. WOULD COULD WORLD WHILE WHOLE LEVEL<br>after RILLE: low 1 / median 5 / high 13 left<br>these games finish in 3.77 on average, worst 5	level2
+#4 SLANT ⬜⬜⬜⬜🟨	<b>TORTE</b><br>133 answers fit: e.g. THEIR THERE OTHER THREE WHITE THIRD<br>after TORTE: low 1 / median 4 / high 9 left<br>these games finish in 3.66 on average, worst 5	level2
+#5 SLANT ⬜⬜⬜🟨⬜	<b>DINER</b> (could be the answer)<br>122 answers fit: e.g. NEVER UNDER MONEY WOMEN GIVEN KNOWN<br>after DINER: low 0 / median 4 / high 9 left<br>these games finish in 3.66 on average, worst 5	level2
+#6 SLANT ⬜🟨🟨⬜⬜	<b>LOREL</b><br>85 answers fit: e.g. EARLY LOCAL LARGE VALUE LEGAL DAILY<br>after LOREL: low 1 / median 3 / high 12 left<br>these games finish in 3.65 on average, worst 5	level2
+#7 SLANT 🟩⬜⬜⬜⬜	<b>HIREE</b><br>76 answers fit: e.g. SORRY SUPER SPEED SERVE SCORE SMOKE<br>after HIREE: low 1 / median 2 / high 8 left<br>these games finish in 3.51 on average, worst 4	level2
+#8 SLANT 🟨⬜⬜⬜⬜	<b>ROUSE</b> (could be the answer)<br>75 answers fit: e.g. HOUSE MUSIC ISSUE GUESS PRESS WHOSE<br>after ROUSE: low 0 / median 2 / high 10 left<br>these games finish in 3.51 on average, worst 5	level2
+#9 SLANT ⬜⬜🟩⬜⬜	<b>CRUDE</b><br>68 answers fit: e.g. READY HEARD BOARD CRAZY PEACE COACH<br>after CRUDE: low 1 / median 2 / high 6 left<br>these games finish in 3.54 on average, worst 5	level2
+#10 SLANT ⬜⬜🟨🟨⬜	<b>CROME</b><br>62 answers fit: e.g. HUMAN WOMAN RANGE BEGAN DANCE OCEAN<br>after CROME: low 1 / median 2 / high 7 left<br>these games finish in 3.47 on average, worst 4	level2
+#11 SLANT ⬜⬜⬜🟩⬜	<b>ROUGE</b><br>57 answers fit: e.g. BEING GOING FOUND DOING YOUNG WRONG<br>after ROUGE: low 1 / median 2 / high 6 left<br>these games finish in 3.53 on average, worst 5	level2
+#12 SLANT ⬜⬜🟨⬜🟨	<b>TATER</b><br>55 answers fit: e.g. AFTER TODAY WATER PARTY WATCH MATCH<br>after TATER: low 1 / median 2 / high 8 left<br>these games finish in 3.60 on average, worst 5	level2
+#13 SLANT ⬜⬜⬜⬜🟩	<b>CRIED</b><br>55 answers fit: e.g. RIGHT MIGHT COURT FIGHT EIGHT DOUBT<br>after CRIED: low 1 / median 2 / high 7 left<br>these games finish in 3.36 on average, worst 5	level2
+#14 SLANT ⬜🟩⬜⬜⬜	<b>CUBED</b><br>53 answers fit: e.g. BLOOD FLOOR OLDER BLOCK CLICK CLOUD<br>after CUBED: low 1 / median 2 / high 4 left<br>these games finish in 3.43 on average, worst 4	level2
+#15 SLANT 🟩⬜⬜⬜🟨	<b>MOIRE</b><br>32 answers fit: e.g. STORY SOUTH STUDY STUFF STORE STOCK<br>after MOIRE: low 1 / median 2 / high 3 left<br>these games finish in 3.44 on average, worst 4	level2
 #16 SLANT 🟨⬜⬜⬜🟩	<b>CURIO</b><br>30 answers fit: BESET BOOST BURST CHEST CREST CRUST EXIST FIRST FOIST FROST GHOST GUEST HEIST HOIST JOIST JOUST MIDST MOIST POSIT QUEST RESET ROOST TRUST TRYST TWIST UPSET VISIT WORST WREST WRIST<br>after CURIO: low 1 / median 2 / high 4 left<br>these games finish in 3.40 on average, worst 4	level2
 #17 SLANT 🟩⬜🟩⬜⬜	<b>PERCH</b><br>29 answers fit: SCAMP SCARE SCARF SCARY SHACK SHADE SHADY SHAKE SHAKY SHAME SHAPE SHARD SHARE SHARK SHARP SHAVE SMACK SMASH SOAPY SPACE SPADE SPARE SPARK SPASM SUAVE SWAMI SWAMP SWARM SWASH<br>after PERCH: low 1 / median 2 / high 4 left<br>these games finish in 3.34 on average, worst 4	level2
 #18 SLANT 🟩⬜⬜🟨⬜	<b>RECON</b><br>27 answers fit: SCION SCORN SEMEN SENSE SEVEN SHEEN SHORN SHOWN SINCE SINEW SINGE SIREN SNEER SNIDE SNIFF SNIPE SNOOP SNORE SNOWY SNUCK SNUFF SONIC SPOON SPURN SWOON SWORN SYNOD<br>after RECON: low 1 / median 2 / high 4 left<br>these games finish in 3.30 on average, worst 4	level2

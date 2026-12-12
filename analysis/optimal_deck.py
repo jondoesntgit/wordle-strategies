@@ -5,6 +5,7 @@ o=sys.argv[1]; sys.argv=['x','none']
 exec(open('optimal_cards.py').read().split("if __name__=='__main__':")[0])
 E=lambda p:''.join('⬜🟨🟩'[(int(p)//3**i)%3] for i in range(5))
 og=gidx[o]; cards=[]
+Z={l.split()[0]:float(l.split()[1]) for l in open(D+'zipf.txt') if len(l.split())>=2}
 res=np.array([play(og,t,lambda p:best(np.where(P[og]==p)[0])) for t in range(len(A))])
 def node(c,path):
     """c: candidate answer indices still possible; path: list of (guess, pattern) so far."""
@@ -19,7 +20,7 @@ def node(c,path):
         front=f"{o.upper()} "+' '.join(f"{G[x].upper() if i else ''}{E(p)}".strip() for i,(x,p) in enumerate(path))
         cards.append(dict(level=len(path)+1,games=len(c),front=front,guess=G[g].upper(),
             guess_is_answer='yes' if g in set(ans_g[c]) else 'no',
-            answers_left=len(c),answers=' '.join(sorted(A[t].upper() for t in c)) if len(c)<=30 else f'{len(c)} answers',
+            answers_left=len(c),answers=' '.join(sorted(A[t].upper() for t in c)) if len(c)<=30 else 'e.g. '+' '.join(sorted((A[t] for t in c),key=lambda w:-Z.get(w,0))[:6]).upper(),
             left_after_low=min(per),left_after_median=int(np.median(per)),left_after_high=max(per),
             worst_finish=int(res[c].max()),avg_finish='%.2f'%res[c].mean()))
     for p,v in groups.items():
