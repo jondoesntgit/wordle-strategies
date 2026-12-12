@@ -1,0 +1,14 @@
+CLINE partner ROAST patterns 125 k=0 3.9059(7) k=10 3.9165(7) k=20 3.9033(6) k=40 3.8716(6) k=125 3.8554(6) | top10/20/40 cover 55%/72%/87%
+SLATE partner CRONY patterns 147 k=0 3.9190(11) k=10 3.8838(5) k=20 3.8677(5) k=40 3.8432(5) k=147 3.8164(5) | top10/20/40 cover 46%/63%/80%
+ROAST partner CLINE patterns 134 k=0 3.8940(7) k=10 3.8987(9) k=20 3.8711(9) k=40 3.8309(9) k=134 3.8148(9) | top10/20/40 cover 48%/66%/84%
+CRANE partner LOTUS patterns 142 k=0 3.9809(14) k=10 3.9712(15) k=20 3.9394(13) k=40 3.8966(12) k=142 3.8762(12) | top10/20/40 cover 47%/66%/83%
+TRACE partner LIONS patterns 149 k=0 3.9131(11) k=10 3.9127(11) k=20 3.8771(8) k=40 3.8398(8) k=149 3.8173(8) | top10/20/40 cover 46%/64%/81%
+CRATE partner LIONS patterns 147 k=0 3.9076(11) k=10 3.9046(9) k=20 3.8771(6) k=40 3.8406(6) k=147 3.8266(6) | top10/20/40 cover 45%/64%/81%
+SALET partner IRONY patterns 148 k=0 3.9381(6) k=10 3.8906(5) k=20 3.8605(5) k=40 3.8224(5) k=148 3.8058(5) | top10/20/40 cover 46%/64%/81%
+CARTE partner LIONS patterns 146 k=0 3.9084(7) k=10 3.8928(9) k=20 3.8652(8) k=40 3.8415(8) k=146 3.8245(8) | top10/20/40 cover 46%/65%/82%
+SLANT partner CURIE patterns 132 k=0 3.9351(9) k=10 3.8749(7) k=20 3.8482(6) k=40 3.8186(6) k=132 3.8063(6) | top10/20/40 cover 53%/70%/85%
+SOARE partner UNTIL patterns 128 k=0 4.0555(15) k=10 3.9602(10) k=20 3.9114(10) k=40 3.8724(10) k=128 3.8491(10) | top10/20/40 cover 42%/61%/81%
+
+real	1m24.715s
+user	1m3.649s
+sys	0m20.699s
