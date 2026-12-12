@@ -1,0 +1,6 @@
+universe 7260 (list 2359 + off-list 4901 )
+rolling recency (SOARE) holdout avg 3.400 fails 0
+vs uniform: mean gain 0.230 +/- 0.167 (95%)
+  fresh list words: n=57 uniform 3.33 fixed-recency 2.91 rolling 2.98
+  repeats: n=10 uniform 3.60 fixed-recency 3.20 rolling 3.50
+  off-list words: n=33 uniform 4.15 fixed-recency 4.45 rolling 4.09

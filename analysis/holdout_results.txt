@@ -1,0 +1,9 @@
+universe 7260 (list 2359 + off-list 4901 )
+uniform openers on tuning days: [('SLATE', np.float64(3.38)), ('SOARE', np.float64(3.44)), ('ROATE', np.float64(3.46)), ('IRATE', np.float64(3.49)), ('RAILE', np.float64(3.49)), ('RAISE', np.float64(3.49)), ('REAST', np.float64(3.55)), ('SALET', np.float64(3.56))]
+uniform opener SLATE holdout avg 3.630 fails 0 dist [(2, 4), (3, 40), (4, 45), (5, 11)] (51s)
+recency openers on tuning days: [('SOARE', np.float64(3.03)), ('SAINE', np.float64(3.05)), ('SALET', np.float64(3.1)), ('ARISE', np.float64(3.11)), ('TASER', np.float64(3.11)), ('RAILE', np.float64(3.13)), ('RAISE', np.float64(3.15)), ('SANER', np.float64(3.16))]
+recency opener SOARE holdout avg 3.450 fails 0 dist [(2, 9), (3, 56), (4, 20), (5, 11), (6, 4)] (92s)
+paired difference uniform - recency: mean 0.180, 95% CI +/- 0.163
+  fresh list words: n=57 uniform 3.33 recency 2.91
+  repeats: n=10 uniform 3.60 recency 3.20
+  off-list words: n=33 uniform 4.15 recency 4.45
