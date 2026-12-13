@@ -98,12 +98,11 @@ with open(os.environ.get('OUT','slate_deck')+'_anki.txt','w') as f:
     for r in cards:
         back=(f"<b>{r['guess']}</b>{' (could be the answer)' if r['guess_could_win']=='yes' else ''}<br>"
               f"after {r['guess']}: median {r['left_median']}, worst {r['left_worst']} words left<br>"
-              f"finish: median guess {r['finish_median']}, worst {r['finish_worst']} | reached in {r['reach']} of games"
+              f"finish: median guess {r['finish_median']}, worst {r['finish_worst']}"
               +("<br>" if r['level']>2 else "")
               +(f"most likely: {r['likely']}" if r['level']>2 else ''))
-        if r['new_word_candidates']: back+=f"<br>possible new NYT words: {r['new_word_candidates']}"
         if r['traps']: back+='<br><b>Traps:</b> '+'<br>'.join(r['traps'].split(' | '))
-        f.write(f"{r['rank']}. {r['front']}\t{back}\tlevel{r['level']}\n")
+        f.write(f"{r['rank']}. {r['front']}<br><small>reached in {r['reach']} of games</small>\t{back}\tlevel{r['level']}\n")
 lv=collections.Counter(r['level'] for r in cards)
 print('P(more than 6 guesses) %.4f%%'%(100*FAIL[0]))
 print('cards by level',dict(lv),'| expected guesses under the model %.3f, worst %d'%(exp_total,worst))
