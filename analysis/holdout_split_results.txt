@@ -1,0 +1,7 @@
+universe 7260 (list 2359 + off-list 4901 )
+rule pool 2834 words; train additions covered 52 / 53
+test off-list covered by rule 32 / 33
+uniform throughout (SLATE): 3.630
+cards (recency, frozen) then naive: list words equal: avg 3.560 fails 1 gain 0.070 +/- 0.125 | unused list 3.18 repeats 3.50 off-list 4.24
+cards (recency, frozen) then naive: list + addition rule, no history: avg 3.580 fails 0 gain 0.050 +/- 0.126 | unused list 3.32 repeats 3.60 off-list 4.03
+cards (recency, frozen) then recency (knows used words): avg 3.260 fails 0 gain 0.370 +/- 0.120 | unused list 2.91 repeats 3.50 off-list 3.79
