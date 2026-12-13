@@ -3,6 +3,19 @@ history through #2001). Every card is a decision node; cards are ordered by how 
 import csv, collections
 exec(open('holdout_lemma.py').read().split('res={}')[0])
 TODAY=2002
+import os
+if os.environ.get('NODUP'):
+    _dup=np.array([len(set(w))<5 for w in G])
+    _best=best
+    def best(c,wt):
+        p=wt/wt.sum()
+        if len(c)==1 or p.max()>=0.5: return u2g[c[np.argmax(p)]]
+        sub=P[:,c].astype(np.int64)
+        m=np.bincount((np.arange(NG)[:,None]*243+sub).ravel(),weights=np.tile(p,NG),minlength=NG*243).reshape(NG,243)
+        H=-(np.where(m>0,m*np.log2(np.where(m>0,m,1)),0)).sum(1)
+        win=np.zeros(NG); win[u2g[c]]=p
+        H=np.where(_dup & (win<0.01), -1e9, H)
+        return int(np.argmax(H+win*0.5))
 from english_words import get_english_words_set
 _web=get_english_words_set(['web2'],lower=False)|get_english_words_set(['gcide'],lower=False)
 _known=set(G)|{w.lower() for w in _web}
@@ -63,9 +76,9 @@ node(np.arange(NU),[],0)
 cards.sort(key=lambda r:-r['reach'])
 for i,r in enumerate(cards,1): r['rank']=i; r['reach']='%.2f%%'%(100*r['reach'])
 keys=['rank','level','reach','front','guess','guess_could_win','words_fit','likely','new_word_candidates','traps']
-with open('slate_deck.csv','w',newline='') as f:
+with open(os.environ.get('OUT','slate_deck')+'.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); [w.writerow({k:r[k] for k in keys}) for r in cards]
-with open('slate_deck_anki.txt','w') as f:
+with open(os.environ.get('OUT','slate_deck')+'_anki.txt','w') as f:
     f.write('#separator:tab\n#html:true\n#tags column:3\n')
     for r in cards:
         back=(f"<b>{r['guess']}</b>{' (could be the answer)' if r['guess_could_win']=='yes' else ''}<br>"
