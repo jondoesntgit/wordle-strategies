@@ -18,14 +18,15 @@ def robust(key,r):
     if r<=1: return None
     mb,m=maxbucket_all(c)
     isc=np.zeros(NG,bool); isc[u2g[c]]=True
+    _pp=pr[c]/pr[c].sum(); likely=np.zeros(NG,bool); likely[u2g[c][_pp>=0.01]]=True
     if r==2:   # every bucket must be a single word (a guess that is itself a candidate may also win)
-        ok=np.where((mb<=1) & (~_dupG | isc if os.environ.get('NODUP') else True))[0]
+        ok=np.where((mb<=1) & (~_dupG | likely if os.environ.get('NODUP') else True))[0]
         if len(ok): return int(ok[np.argmax(isc[ok])])
         return None
     wt=pr[c]; p=wt/wt.sum()
     mm=np.bincount((np.arange(NG)[:,None]*243+P[:,c].astype(np.int64)).ravel(),weights=np.tile(p,NG),minlength=NG*243).reshape(NG,243)
     H=-(np.where(mm>0,mm*np.log2(np.where(mm>0,mm,1)),0)).sum(1)
-    if os.environ.get('NODUP'): H=np.where(_dupG & ~isc, -1e9, H)
+    if os.environ.get('NODUP'): H=np.where(_dupG & ~likely, -1e9, H)
     order=list(np.argsort(-H))[:40]
     for g in order:
         if mb[g]>=n: continue
