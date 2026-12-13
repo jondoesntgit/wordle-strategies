@@ -72,7 +72,7 @@ with open('slate_deck_anki.txt','w') as f:
               f"reached in {r['reach']} of games; {r['words_fit']} words still possible<br>most likely: {r['likely']}")
         if r['new_word_candidates']: back+=f"<br>possible new NYT words: {r['new_word_candidates']}"
         if r['traps']: back+='<br><b>Traps:</b> '+'<br>'.join(r['traps'].split(' | '))
-        f.write(f"#{r['rank']} {r['front']}\t{back}\tlevel{r['level']}\n")
+        f.write(f"{r['rank']}. {r['front']}\t{back}\tlevel{r['level']}\n")
 lv=collections.Counter(r['level'] for r in cards)
 cum=np.cumsum([float(r['reach'][:-1]) for r in cards if r['level']==2])
 print('P(more than 6 guesses) %.4f%%'%(100*FAIL[0]))
