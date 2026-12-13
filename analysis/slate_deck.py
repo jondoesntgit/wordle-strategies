@@ -1,6 +1,6 @@
 """SLATE flash-card deck from the current model (recency-weighted past answers + NYT-addition rule, fitted on all
 history through #2001). Every card is a decision node; cards are ordered by how often you reach them."""
-import csv, collections
+import csv, collections, os
 exec(open('holdout_lemma.py').read().split('res={}')[0])
 TODAY=2002
 import os
@@ -28,7 +28,7 @@ offidx=[i for i in offidx if not proper(U[i]) and not regular_ed(U[i]) and U[i] 
 pz=np.histogram([Z.get(U[i],0) for i in offidx],bands)[0]; band_w=tz/np.maximum(pz,1)
 print('refined addition pool',len(offidx),'| holdout new words kept',sum(1 for d in range(1902,2002) if hist[d] in {U[i] for i in offidx}),'of 33')
 fp=fit_roll(TODAY); pr=prior2(TODAY,fp,'recency')
-used=set(hist[:TODAY]); o=gidx['slate']
+used=set(hist[:TODAY]); o=gidx[os.environ.get('OPENER','slate')]
 E=lambda p:''.join('⬜🟨🟩'[(int(p)//3**i)%3] for i in range(5))
 def tag(i):
     w=U[i]
