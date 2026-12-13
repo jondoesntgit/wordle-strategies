@@ -1,0 +1,4 @@
+seed 1 N=400 K=12: greedy 2.860 (worst 4, opener RAISE) | search 2.857 (worst 4, opener RAISE) | SLATE first: greedy 2.913 search 2.913 | 87s
+seed 2 N=400 K=12: greedy 2.873 (worst 4, opener SLANE) | search 2.868 (worst 4, opener SLANE) | SLATE first: greedy 2.885 search 2.880 | 112s
+seed 1 N=200 K=25: greedy 2.640 (worst 3, opener ROATE) | search 2.640 (worst 3) | SLATE first: greedy 2.655 search 2.655
+N=800 (K=20) and N=1000 (K=6) runs did not finish within 20-30 minutes on 2 cores.

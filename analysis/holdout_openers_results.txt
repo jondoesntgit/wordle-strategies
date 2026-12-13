@@ -1,0 +1,8 @@
+universe 7260 (list 2359 + off-list 4901 )
+rule pool 2834 words; train additions covered 52 / 53
+test off-list covered by rule 32 / 33
+SLATE: tuning-window 3.040 holdout 3.290 all 200 3.165 fails 0 worst 5
+SLANT: tuning-window 3.100 holdout 3.380 all 200 3.240 fails 0 worst 5
+SOARE: tuning-window 3.040 holdout 3.310 all 200 3.175 fails 0 worst 5
+CRANE: tuning-window 3.090 holdout 3.280 all 200 3.185 fails 0 worst 5
+CLINE: tuning-window 3.100 holdout 3.310 all 200 3.205 fails 0 worst 5
