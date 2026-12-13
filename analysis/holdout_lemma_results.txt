@@ -1,0 +1,13 @@
+universe 7260 (list 2359 + off-list 4901 )
+rule pool 2834 words; train additions covered 52 / 53
+test off-list covered by rule 32 / 33
+SLATE holdout avg 3.290 fails 0
+SOARE holdout avg 3.310 fails 0
+SLATE vs uniform: gain 0.340 +/- 0.122
+   unused list words: n=57 uniform 3.33 this 2.98
+   repeats: n=10 uniform 3.60 this 3.60
+   off-list words: n=33 uniform 4.15 this 3.73
+SOARE vs uniform: gain 0.320 +/- 0.150
+   unused list words: n=57 uniform 3.33 this 3.11
+   repeats: n=10 uniform 3.60 this 3.40
+   off-list words: n=33 uniform 4.15 this 3.64
